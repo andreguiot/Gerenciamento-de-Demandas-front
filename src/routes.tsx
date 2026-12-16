@@ -3,6 +3,7 @@ import { PainelProtegido } from './components/auth/PainelProtegido';
 import { paineis } from './data/papeis';
 import { InicioPage } from './pages/InicioPage';
 import { PainelInicialPage } from './pages/PainelInicialPage';
+import { MeusPedidosPage } from './pages/solicitante/MeusPedidosPage';
 
 export function AppRoutes() {
   return (
@@ -11,7 +12,7 @@ export function AppRoutes() {
       <Route element={<PainelProtegido papel="SOLICITANTE" />}>
         <Route
           path={paineis.SOLICITANTE.caminho}
-          element={<PainelInicialPage papel="SOLICITANTE" />}
+          element={<MeusPedidosPage />}
         />
       </Route>
       <Route element={<PainelProtegido papel="ATENDENTE_JURIDICO" />}>
