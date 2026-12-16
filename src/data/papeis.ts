@@ -24,3 +24,7 @@ export function papelInicial(usuario: UsuarioAutenticado): Papel | null {
 
   return usuario.atribuicoes.some(({ papel }) => papel === 'SOLICITANTE') ? 'SOLICITANTE' : null;
 }
+
+export function caminhoDetalhePedido(id: string) {
+  return `${paineis.SOLICITANTE.caminho}/${encodeURIComponent(id)}`;
+}

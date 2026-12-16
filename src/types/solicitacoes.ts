@@ -1,3 +1,5 @@
+import type { PerguntaChecklist } from './tiposDemanda';
+
 export type StatusSolicitacao =
   | 'RECEBIDA'
   | 'EM_ANALISE'
@@ -16,8 +18,29 @@ export interface SolicitacaoResumo {
 }
 
 export interface SolicitacaoDetalhe extends SolicitacaoResumo {
+  dadosFormulario: Record<string, string>;
+  respostasChecklist: (PerguntaChecklist & { resposta: boolean })[];
   pendencia: string | null;
-  atendimento: { respostaFinal: string } | null;
+  atualizadaEm: string;
+  canceladaEm: string | null;
+  anexos: AnexoSolicitacao[];
+  complementos: ComplementoSolicitante[];
+  atendimento: { atendenteId: string; respostaFinal: string; concluidoEm: string } | null;
+}
+
+export interface AnexoSolicitacao {
+  id: string;
+  nomeArquivo: string;
+  tipoMidia: string;
+  tamanhoBytes: number;
+}
+
+export interface ComplementoSolicitante {
+  id: string;
+  autorId: string;
+  texto: string | null;
+  enviadoEm: string;
+  anexos: AnexoSolicitacao[];
 }
 
 export interface NovaSolicitacao {

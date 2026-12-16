@@ -5,7 +5,6 @@ import type { DataTableState } from '../../components/DataTable';
 import { PageHeader } from '../../components/PageHeader';
 import { FiltrosMeusPedidos } from '../../components/solicitacoes/FiltrosMeusPedidos';
 import type { FiltroStatusPedido } from '../../components/solicitacoes/FiltrosMeusPedidos';
-import { ResumoPedidoDialog } from '../../components/solicitacoes/ResumoPedidoDialog';
 import { TabelaMeusPedidos } from '../../components/solicitacoes/TabelaMeusPedidos';
 import { Button, LinkButton } from '../../components/ui/Button';
 import { abrirDemanda, paineis } from '../../data/papeis';
@@ -22,7 +21,6 @@ export function MeusPedidosPage() {
   const [busca, setBusca] = useState('');
   const [filtro, setFiltro] = useState<FiltroStatusPedido>('');
   const [tipoSelecionado, setTipoSelecionado] = useState('');
-  const [pedidoSelecionado, setPedidoSelecionado] = useState<SolicitacaoResumo | null>(null);
   const termo = textoDeBusca(busca.trim().replace(/^#\s*/, ''));
   const pedidos = resultado.status === 'ready' ? resultado.data : [];
   const tipos = Array.from(new Map(pedidos.map(({ tipoDemandaId, tipoDemandaNome }) => [tipoDemandaId, tipoDemandaNome])))
@@ -81,15 +79,7 @@ export function MeusPedidosPage() {
         emptyMessage={pedidos.length === 0
           ? 'Você ainda não abriu nenhum pedido.'
           : 'Nenhum pedido corresponde aos filtros selecionados.'}
-        onVerPedido={setPedidoSelecionado}
       />
-      {pedidoSelecionado && (
-        <ResumoPedidoDialog
-          key={pedidoSelecionado.id}
-          pedido={pedidoSelecionado}
-          onClose={() => setPedidoSelecionado(null)}
-        />
-      )}
     </>
   );
 }

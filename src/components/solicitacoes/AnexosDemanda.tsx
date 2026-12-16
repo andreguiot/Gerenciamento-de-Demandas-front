@@ -6,6 +6,7 @@ import { Button } from '../ui/Button';
 export const nomeAnexosDemanda = 'anexos';
 
 interface AnexosDemandaProps {
+  titulo?: string;
   arquivos: readonly File[];
   obrigatorio: boolean;
   bloqueado: boolean;
@@ -19,7 +20,7 @@ function chaveArquivo(arquivo: File) {
 
 const tamanhoEmMiB = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
 
-export function AnexosDemanda({ arquivos, obrigatorio, bloqueado, erroObrigatorio, onArquivos }: AnexosDemandaProps) {
+export function AnexosDemanda({ titulo = 'Anexos da solicitação', arquivos, obrigatorio, bloqueado, erroObrigatorio, onArquivos }: AnexosDemandaProps) {
   const id = useId();
   const [erroSelecao, setErroSelecao] = useState<string>();
   const erro = erroSelecao || erroObrigatorio;
@@ -48,7 +49,7 @@ export function AnexosDemanda({ arquivos, obrigatorio, bloqueado, erroObrigatori
   return (
     <section aria-labelledby={`${id}-titulo`} className="space-y-3 border-t border-outline pt-5">
       <h3 id={`${id}-titulo`} className="font-semibold">
-        Anexos da solicitação
+        {titulo}
         {obrigatorio && <span aria-hidden="true" className="ml-1 text-danger">*</span>}
       </h3>
       <div

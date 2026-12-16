@@ -1,5 +1,7 @@
-import type { SolicitacaoResumo } from '../../types/solicitacoes';
+import { Link } from 'react-router-dom';
+import { caminhoDetalhePedido } from '../../data/papeis';
 import { formatarData } from '../../lib/datas';
+import type { SolicitacaoResumo } from '../../types/solicitacoes';
 import { DataTable } from '../DataTable';
 import type { DataTableColumn, DataTableState } from '../DataTable';
 import { StatusPedido } from './StatusPedido';
@@ -8,10 +10,9 @@ interface TabelaMeusPedidosProps {
   state: DataTableState<SolicitacaoResumo>;
   total: number;
   emptyMessage: string;
-  onVerPedido: (pedido: SolicitacaoResumo) => void;
 }
 
-export function TabelaMeusPedidos({ state, total, emptyMessage, onVerPedido }: TabelaMeusPedidosProps) {
+export function TabelaMeusPedidos({ state, total, emptyMessage }: TabelaMeusPedidosProps) {
   const colunas: readonly [DataTableColumn<SolicitacaoResumo>, ...DataTableColumn<SolicitacaoResumo>[]] = [
     {
       id: 'id', header: 'ID do pedido', nowrap: true,
@@ -33,15 +34,13 @@ export function TabelaMeusPedidos({ state, total, emptyMessage, onVerPedido }: T
     {
       id: 'acoes', header: 'Ações', align: 'end', nowrap: true,
       cell: (pedido) => (
-        <button
-          type="button"
-          aria-haspopup="dialog"
+        <Link
+          to={caminhoDetalhePedido(pedido.id)}
           aria-label={`Ver detalhes do pedido ${pedido.id}`}
-          onClick={() => onVerPedido(pedido)}
           className="rounded px-2 py-1.5 font-semibold text-primary hover:bg-surface-subtle hover:underline"
         >
           Ver detalhes
-        </button>
+        </Link>
       ),
     },
   ];
