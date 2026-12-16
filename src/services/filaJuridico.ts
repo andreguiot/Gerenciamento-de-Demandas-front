@@ -1,0 +1,7 @@
+import { api } from '../lib/api';
+import type { ItemFilaJuridico } from '../types/filaJuridico';
+
+export async function listarFilaJuridico(signal: AbortSignal) {
+  const { data } = await api.get<ItemFilaJuridico[]>('/juridico/fila', { signal });
+  return data;
+}

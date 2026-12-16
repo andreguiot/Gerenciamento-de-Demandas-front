@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { PainelProtegido } from './components/auth/PainelProtegido';
 import { abrirDemanda, paineis } from './data/papeis';
 import { InicioPage } from './pages/InicioPage';
-import { PainelInicialPage } from './pages/PainelInicialPage';
+import { FilaJuridicoPage } from './pages/juridico/FilaJuridicoPage';
 import { AbrirDemandaPage } from './pages/solicitante/AbrirDemandaPage';
 import { DetalhePedidoPage } from './pages/solicitante/DetalhePedidoPage';
 import { MeusPedidosPage } from './pages/solicitante/MeusPedidosPage';
@@ -22,7 +22,7 @@ export function AppRoutes() {
       <Route element={<PainelProtegido papel="ATENDENTE_JURIDICO" />}>
         <Route
           path={paineis.ATENDENTE_JURIDICO.caminho}
-          element={<PainelInicialPage papel="ATENDENTE_JURIDICO" />}
+          element={<FilaJuridicoPage />}
         />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

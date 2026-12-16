@@ -9,12 +9,9 @@ import { TabelaMeusPedidos } from '../../components/solicitacoes/TabelaMeusPedid
 import { Button, LinkButton } from '../../components/ui/Button';
 import { abrirDemanda, paineis } from '../../data/papeis';
 import { useConsulta } from '../../hooks/useConsulta';
+import { textoDeBusca } from '../../lib/busca';
 import { listarMeusPedidos } from '../../services/solicitacoes';
 import type { SolicitacaoResumo } from '../../types/solicitacoes';
-
-function textoDeBusca(texto: string) {
-  return texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
-}
 
 export function MeusPedidosPage() {
   const { resultado, recarregar } = useConsulta(listarMeusPedidos);

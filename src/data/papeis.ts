@@ -12,7 +12,7 @@ export const paineis = {
   ATENDENTE_JURIDICO: {
     caminho: '/juridico/fila',
     titulo: 'Fila do Jurídico',
-    descricao: 'Acesse a área de atendimento às demandas jurídicas.',
+    descricao: 'Acompanhe as demandas em aberto, seus prazos e a ordem de atendimento.',
     perfil: 'Atendente jurídico',
   },
 } satisfies Record<Papel, { caminho: string; titulo: string; descricao: string; perfil: string }>;
