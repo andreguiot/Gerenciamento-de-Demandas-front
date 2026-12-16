@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: #173326;
+  --color-primary-container: #2e4a3b;
+  --color-on-primary-container: #c3dbcc;
+  --color-surface: #fff8f1;
+  --color-surface-subtle: #fcf3e4;
+  --color-on-surface: #1f1b12;
+  --color-on-surface-muted: #424844;
+  --color-outline: #c2c8c2;
+  --color-danger: #ba1a1a;
+  --font-heading: "Libre Baskerville", Georgia, serif;
+  --font-sans: "PT Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-on-surface antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
