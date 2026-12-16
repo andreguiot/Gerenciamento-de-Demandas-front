@@ -1,4 +1,5 @@
 import { isAxiosError } from 'axios';
+import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import type { DataTableState } from '../../components/DataTable';
 import { PageHeader } from '../../components/PageHeader';
@@ -6,8 +7,8 @@ import { FiltrosMeusPedidos } from '../../components/solicitacoes/FiltrosMeusPed
 import type { FiltroStatusPedido } from '../../components/solicitacoes/FiltrosMeusPedidos';
 import { ResumoPedidoDialog } from '../../components/solicitacoes/ResumoPedidoDialog';
 import { TabelaMeusPedidos } from '../../components/solicitacoes/TabelaMeusPedidos';
-import { Button } from '../../components/ui/Button';
-import { paineis } from '../../data/papeis';
+import { Button, LinkButton } from '../../components/ui/Button';
+import { abrirDemanda, paineis } from '../../data/papeis';
 import { useConsulta } from '../../hooks/useConsulta';
 import { listarMeusPedidos } from '../../services/solicitacoes';
 import type { SolicitacaoResumo } from '../../types/solicitacoes';
@@ -50,7 +51,16 @@ export function MeusPedidosPage() {
 
   return (
     <>
-      <PageHeader title={paineis.SOLICITANTE.titulo} description={paineis.SOLICITANTE.descricao} />
+      <PageHeader
+        title={paineis.SOLICITANTE.titulo}
+        description={paineis.SOLICITANTE.descricao}
+        actions={(
+          <LinkButton to={abrirDemanda.caminho}>
+            <Plus size={18} aria-hidden="true" />
+            {abrirDemanda.titulo}
+          </LinkButton>
+        )}
+      />
       <div className="mb-5">
         <FiltrosMeusPedidos
           busca={busca}

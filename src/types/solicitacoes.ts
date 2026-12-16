@@ -19,3 +19,11 @@ export interface SolicitacaoDetalhe extends SolicitacaoResumo {
   pendencia: string | null;
   atendimento: { respostaFinal: string } | null;
 }
+
+export interface NovaSolicitacao {
+  tipoDemandaId: string;
+  dadosFormulario: Record<string, string>;
+  respostasChecklist: Record<string, boolean>;
+  dataLimite?: string;
+  anexos: readonly File[];
+}

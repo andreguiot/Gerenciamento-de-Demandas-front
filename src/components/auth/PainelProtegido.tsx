@@ -1,6 +1,6 @@
-import { LogOut } from 'lucide-react';
+import { ClipboardList, LogOut, PlusCircle } from 'lucide-react';
 import { Navigate } from 'react-router-dom';
-import { paineis, papelInicial } from '../../data/papeis';
+import { abrirDemanda, paineis, papelInicial } from '../../data/papeis';
 import { useSessao } from '../../hooks/useSessao';
 import { PainelLayout } from '../../layouts/PainelLayout';
 import { encerrarSessao } from '../../lib/sessao';
@@ -26,7 +26,10 @@ export function PainelProtegido({ papel }: PainelProtegidoProps) {
   return (
     <PainelLayout sidebar={{
       brand: <Marca />,
-      links: [{ to: painel.caminho, label: painel.titulo }],
+      links: papel === 'SOLICITANTE' ? [
+        { to: painel.caminho, label: painel.titulo, icon: <ClipboardList size={18} /> },
+        { to: abrirDemanda.caminho, label: abrirDemanda.titulo, icon: <PlusCircle size={18} /> },
+      ] : [{ to: painel.caminho, label: painel.titulo }],
       footer: (
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">

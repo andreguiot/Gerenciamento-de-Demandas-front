@@ -1,8 +1,9 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { PainelProtegido } from './components/auth/PainelProtegido';
-import { paineis } from './data/papeis';
+import { abrirDemanda, paineis } from './data/papeis';
 import { InicioPage } from './pages/InicioPage';
 import { PainelInicialPage } from './pages/PainelInicialPage';
+import { AbrirDemandaPage } from './pages/solicitante/AbrirDemandaPage';
 import { MeusPedidosPage } from './pages/solicitante/MeusPedidosPage';
 
 export function AppRoutes() {
@@ -14,6 +15,7 @@ export function AppRoutes() {
           path={paineis.SOLICITANTE.caminho}
           element={<MeusPedidosPage />}
         />
+        <Route path={abrirDemanda.caminho} element={<AbrirDemandaPage />} />
       </Route>
       <Route element={<PainelProtegido papel="ATENDENTE_JURIDICO" />}>
         <Route
