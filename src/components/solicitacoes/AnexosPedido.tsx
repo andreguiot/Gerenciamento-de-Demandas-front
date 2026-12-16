@@ -13,7 +13,9 @@ function formatarTamanho(bytes: number) {
   return `${bytes} B`;
 }
 
-function AnexoPedido({ pedidoId, anexo }: { pedidoId: string; anexo: AnexoSolicitacao }) {
+function AnexoPedido({ pedidoId, anexo, baixarAnexo }: {
+  pedidoId: string; anexo: AnexoSolicitacao; baixarAnexo: typeof baixarAnexoPedido;
+}) {
   const [baixando, setBaixando] = useState(false);
   const [erro, setErro] = useState<string>();
 
@@ -21,7 +23,7 @@ function AnexoPedido({ pedidoId, anexo }: { pedidoId: string; anexo: AnexoSolici
     setBaixando(true);
     setErro(undefined);
     try {
-      const arquivo = await baixarAnexoPedido(pedidoId, anexo.id);
+      const arquivo = await baixarAnexo(pedidoId, anexo.id);
       const url = URL.createObjectURL(arquivo);
       const link = document.createElement('a');
       link.href = url;
@@ -59,10 +61,12 @@ function AnexoPedido({ pedidoId, anexo }: { pedidoId: string; anexo: AnexoSolici
   );
 }
 
-export function AnexosPedido({ pedidoId, anexos }: { pedidoId: string; anexos: readonly AnexoSolicitacao[] }) {
+export function AnexosPedido({ pedidoId, anexos, baixarAnexo = baixarAnexoPedido }: {
+  pedidoId: string; anexos: readonly AnexoSolicitacao[]; baixarAnexo?: typeof baixarAnexoPedido;
+}) {
   return (
     <ul className="space-y-2" aria-label="Arquivos do pedido">
-      {anexos.map((anexo) => <AnexoPedido key={anexo.id} pedidoId={pedidoId} anexo={anexo} />)}
+      {anexos.map((anexo) => <AnexoPedido key={anexo.id} pedidoId={pedidoId} anexo={anexo} baixarAnexo={baixarAnexo} />)}
     </ul>
   );
 }

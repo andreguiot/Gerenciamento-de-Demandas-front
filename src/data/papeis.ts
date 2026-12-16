@@ -28,3 +28,7 @@ export function papelInicial(usuario: UsuarioAutenticado): Papel | null {
 export function caminhoDetalhePedido(id: string) {
   return `${paineis.SOLICITANTE.caminho}/${encodeURIComponent(id)}`;
 }
+
+export function caminhoDemandaJuridica(id: string) {
+  return `${paineis.ATENDENTE_JURIDICO.caminho}/${encodeURIComponent(id)}`;
+}

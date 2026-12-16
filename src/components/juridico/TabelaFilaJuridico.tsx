@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { prazoFila, prioridadeFila } from '../../data/filaJuridico';
+import { caminhoDemandaJuridica } from '../../data/papeis';
 import { formatarData, formatarDataHora } from '../../lib/datas';
 import type { ItemFilaJuridico } from '../../types/filaJuridico';
 import { DataTable } from '../DataTable';
@@ -70,6 +72,18 @@ const colunas: readonly [DataTableColumn<ItemFilaJuridico>, ...DataTableColumn<I
         {priorizadaEm && <time dateTime={priorizadaEm} className="text-xs text-on-surface-muted">{formatarDataHora(priorizadaEm)}</time>}
       </details>
     ) : '—',
+  },
+  {
+    id: 'acoes', header: 'Ações', align: 'end', nowrap: true,
+    cell: ({ id, prioridade }) => (
+      <Link
+        to={caminhoDemandaJuridica(id)}
+        aria-label={`${prioridade === null ? 'Priorizar' : 'Ver'} demanda ${id}`}
+        className="inline-flex rounded-md px-2 py-1.5 font-semibold text-primary hover:bg-surface-subtle hover:underline"
+      >
+        {prioridade === null ? 'Priorizar' : 'Ver detalhes'}
+      </Link>
+    ),
   },
 ];
 

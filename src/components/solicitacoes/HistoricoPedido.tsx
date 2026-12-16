@@ -1,9 +1,10 @@
 import { formatarDataHora } from '../../lib/datas';
+import type { baixarAnexoPedido } from '../../services/solicitacoes';
 import type { AnexoSolicitacao, SolicitacaoDetalhe } from '../../types/solicitacoes';
 import { AnexosPedido } from './AnexosPedido';
 import { SecaoPedido } from './SecaoPedido';
 
-interface MovimentoPedido {
+export interface MovimentoPedido {
   chave: string;
   data: string;
   titulo: string;
@@ -11,7 +12,9 @@ interface MovimentoPedido {
   anexos?: AnexoSolicitacao[];
 }
 
-export function HistoricoPedido({ pedido }: { pedido: SolicitacaoDetalhe }) {
+export function HistoricoPedido({ pedido, movimentosAdicionais = [], baixarAnexo }: {
+  pedido: SolicitacaoDetalhe; movimentosAdicionais?: readonly MovimentoPedido[]; baixarAnexo?: typeof baixarAnexoPedido;
+}) {
   const movimentos: MovimentoPedido[] = [
     { chave: 'abertura', data: pedido.criadaEm, titulo: 'Pedido aberto' },
     ...pedido.complementos.map((complemento) => ({
@@ -21,6 +24,7 @@ export function HistoricoPedido({ pedido }: { pedido: SolicitacaoDetalhe }) {
       texto: complemento.texto,
       anexos: complemento.anexos,
     })),
+    ...movimentosAdicionais,
   ];
   if (pedido.canceladaEm) movimentos.push({ chave: 'cancelamento', data: pedido.canceladaEm, titulo: 'Pedido cancelado pelo solicitante' });
   if (pedido.atendimento) movimentos.push({ chave: 'conclusao', data: pedido.atendimento.concluidoEm, titulo: 'Pedido concluído pelo Jurídico' });
@@ -36,7 +40,7 @@ export function HistoricoPedido({ pedido }: { pedido: SolicitacaoDetalhe }) {
               <time dateTime={data} className="text-xs text-on-surface-muted">{formatarDataHora(data)}</time>
             </div>
             {texto && <p className="whitespace-pre-wrap wrap-break-word">{texto}</p>}
-            {anexos && anexos.length > 0 && <AnexosPedido pedidoId={pedido.id} anexos={anexos} />}
+            {anexos && anexos.length > 0 && <AnexosPedido pedidoId={pedido.id} anexos={anexos} baixarAnexo={baixarAnexo} />}
           </li>
         ))}
       </ol>
