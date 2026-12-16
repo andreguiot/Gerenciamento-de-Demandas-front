@@ -14,7 +14,10 @@
     "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
   },
   "dependencies": {
+    "@fontsource/libre-baskerville": "^5.3.1",
+    "@fontsource/pt-sans": "^5.3.1",
     "axios": "^1.13.0",
+    "lucide-react": "^1.93.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.0"

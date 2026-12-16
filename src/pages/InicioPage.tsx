@@ -1,9 +1,24 @@
-import { PageHeader } from '../components/PageHeader';
+import { Navigate } from 'react-router-dom';
+import { GovernancaSection } from '../components/landing/GovernancaSection';
+import { HeroSection } from '../components/landing/HeroSection';
+import { LoginSection } from '../components/landing/LoginSection';
+import { RecursosSection } from '../components/landing/RecursosSection';
+import { paineis, papelInicial } from '../data/papeis';
+import { useSessao } from '../hooks/useSessao';
+import { LandingLayout } from '../layouts/LandingLayout';
 
 export function InicioPage() {
+  const sessao = useSessao();
+  const papel = sessao ? papelInicial(sessao.usuario) : null;
+
+  if (papel) return <Navigate to={paineis[papel].caminho} replace />;
+
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
-      <PageHeader title="Alocc | Gestão de demandas jurídicas" />
-    </main>
+    <LandingLayout>
+      <HeroSection />
+      <RecursosSection />
+      <GovernancaSection />
+      <LoginSection />
+    </LandingLayout>
   );
 }

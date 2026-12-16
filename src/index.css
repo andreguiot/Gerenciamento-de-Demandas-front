@@ -10,8 +10,50 @@
   --color-on-surface-muted: #424844;
   --color-outline: #c2c8c2;
   --color-danger: #ba1a1a;
+  --color-accent: #994626;
   --font-heading: "Libre Baskerville", Georgia, serif;
   --font-sans: "PT Sans", system-ui, sans-serif;
+}
+
+@layer components {
+  .landing-page {
+    --landing-header-height: 5rem;
+  }
+
+  .landing-section,
+  #conteudo-principal {
+    scroll-margin-block-start: var(--landing-header-height);
+  }
+
+  .landing-section {
+    display: grid;
+    align-content: center;
+    min-block-size: calc(100svh - var(--landing-header-height));
+  }
+
+  .landing-hero-frame {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    block-size: max(28rem, calc(100svh - var(--landing-header-height)));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(.landing-page) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  .landing-action {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-bold transition-colors;
+  }
+
+  .landing-action-primary {
+    @apply bg-primary text-white hover:bg-primary-container;
+  }
+
+  .landing-action-secondary {
+    @apply border border-outline bg-white text-primary hover:bg-surface-subtle;
+  }
 }
 
 @layer base {
