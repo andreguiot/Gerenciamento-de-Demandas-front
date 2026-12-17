@@ -5,6 +5,7 @@ import { aguardaResposta } from '../../data/statusSolicitacao';
 import { formatarData } from '../../lib/datas';
 import type { SolicitacaoResumo, StatusSolicitacao } from '../../types/solicitacoes';
 import { ColunaKanban } from '../ColunaKanban';
+import { TempoNoStatus } from './TempoNoStatus';
 
 const colunas: { titulo: string; aceita: (status: StatusSolicitacao) => boolean }[] = [
   { titulo: 'Enviada', aceita: (status) => status === 'RECEBIDA' },
@@ -31,6 +32,9 @@ export function KanbanMeusPedidos({ pedidos }: { pedidos: SolicitacaoResumo[] })
               {pedido.tipoDemandaNome}
             </Link>
             <p className="text-on-surface-muted">Prazo de atendimento: <time dateTime={pedido.prazoAtendimento}>{formatarData(pedido.prazoAtendimento)}</time></p>
+            {pedido.status !== 'CONCLUIDA' && pedido.status !== 'CANCELADA_PELO_SOLICITANTE' && (
+              <TempoNoStatus atualizadaEm={pedido.atualizadaEm} />
+            )}
           </li>
         )} />
       ))}

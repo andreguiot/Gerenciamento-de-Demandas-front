@@ -7,6 +7,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Button, LinkButton } from '../../components/ui/Button';
 
 import { PrazoFila } from '../../components/juridico/PrazoFila';
+import { TempoNoStatus } from '../../components/solicitacoes/TempoNoStatus';
 import { caminhoDemandaJuridica, juridicoConcluidas } from '../../data/papeis';
 import { aguardaResposta } from '../../data/statusSolicitacao';
 import { useConsulta } from '../../hooks/useConsulta';
@@ -38,6 +39,7 @@ function ColunaKanban({ titulo, itens, etapa, arrastar, soltar, mover }: {
               <Link draggable={false} to={caminho} className="block font-semibold text-primary group-hover:underline after:absolute after:inset-0 after:rounded-lg focus:outline-none">{item.tipoDemandaNome}</Link>
               <p className="text-on-surface-muted">{item.escopoNome} · {item.solicitanteNome}</p>
               <PrazoFila item={item} />
+              <TempoNoStatus atualizadaEm={item.atualizadaEm} />
               {aguardaResposta(item.status) && <p className="text-on-surface-muted">
                 {item.status === 'AGUARDANDO_SOLICITANTE' ? 'Resposta do solicitante' : 'Resposta de outra área'}
               </p>}

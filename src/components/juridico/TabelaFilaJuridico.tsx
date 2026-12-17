@@ -7,6 +7,7 @@ import { DataTable } from '../DataTable';
 import type { DataTableColumn, DataTableState } from '../DataTable';
 import { Badge } from '../ui/Badge';
 import { StatusPedido } from '../solicitacoes/StatusPedido';
+import { TempoNoStatus } from '../solicitacoes/TempoNoStatus';
 
 const colunas: readonly [DataTableColumn<ItemFilaJuridico>, ...DataTableColumn<ItemFilaJuridico>[]] = [
   {
@@ -21,7 +22,15 @@ const colunas: readonly [DataTableColumn<ItemFilaJuridico>, ...DataTableColumn<I
     ),
   },
   { id: 'ordem', header: 'Posição', cell: ({ status, posicaoFila }) => status === 'CONCLUIDA' ? '—' : posicaoFila },
-  { id: 'status', header: 'Status', cell: ({ status }) => <StatusPedido status={status} /> },
+  {
+    id: 'status', header: 'Status',
+    cell: ({ status, atualizadaEm }) => (
+      <div className="space-y-1">
+        <StatusPedido status={status} />
+        {status !== 'CONCLUIDA' && <TempoNoStatus atualizadaEm={atualizadaEm} compacto />}
+      </div>
+    ),
+  },
   { id: 'prazo', header: 'Prazo de atendimento', cell: (item) => <PrazoFila item={item} /> },
   {
     id: 'ajuste', header: 'Ajuste na fila',

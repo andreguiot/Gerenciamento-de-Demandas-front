@@ -16,6 +16,7 @@ export interface SolicitacaoResumo {
   dataLimite: string | null;
   prazoAtendimento: string;
   criadaEm: string;
+  atualizadaEm: string;
 }
 
 export interface SolicitacaoDetalhe extends SolicitacaoResumo {
@@ -23,7 +24,6 @@ export interface SolicitacaoDetalhe extends SolicitacaoResumo {
   dadosFormulario: Record<string, string>;
   respostasChecklist: (PerguntaChecklist & { resposta: boolean })[];
   pendencia: string | null;
-  atualizadaEm: string;
   canceladaEm: string | null;
   anexos: AnexoSolicitacao[];
   complementos: ComplementoSolicitante[];

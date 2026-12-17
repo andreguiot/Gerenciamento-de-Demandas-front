@@ -11,3 +11,13 @@ export function formatarData(iso: string) {
 export function formatarDataHora(iso: string) {
   return formatoDataHora.format(new Date(iso));
 }
+
+export function formatarTempoDecorrido(iso: string, agora = Date.now()): string {
+  const minutos = Math.floor(Math.max(0, agora - new Date(iso).getTime()) / 60_000);
+  if (minutos < 1) return 'há instantes';
+  if (minutos < 60) return `há ${minutos} min`;
+  const horas = Math.floor(minutos / 60);
+  if (horas < 24) return `há ${horas}h`;
+  const dias = Math.floor(horas / 24);
+  return dias === 1 ? 'há 1 dia' : `há ${dias} dias`;
+}
