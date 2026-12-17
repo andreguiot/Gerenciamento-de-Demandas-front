@@ -71,7 +71,7 @@ export function MeusPedidosPage() {
           onTipo={setTipoSelecionado}
         />
       </div>
-      <TabelaMeusPedidos
+      <TabelaMeusPedidos key={JSON.stringify([busca, filtro, tipoSelecionado])}
         state={estadoTabela}
         total={pedidos.length}
         emptyMessage={pedidos.length === 0

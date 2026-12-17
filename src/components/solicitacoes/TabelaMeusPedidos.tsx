@@ -54,7 +54,7 @@ export function TabelaMeusPedidos({ state, total, emptyMessage }: TabelaMeusPedi
       emptyMessage={emptyMessage}
       footer={state.status === 'ready' && (
         <p role="status" className="text-sm text-on-surface-muted">
-          Exibindo {state.rows.length} de {total} {total === 1 ? 'pedido' : 'pedidos'}
+          {state.rows.length} de {total} {total === 1 ? 'pedido' : 'pedidos'}
         </p>
       )}
     />

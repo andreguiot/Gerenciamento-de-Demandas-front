@@ -1,4 +1,6 @@
 import { useId } from 'react';
+import { usePaginacao } from '../hooks/usePaginacao';
+import { Paginacao } from './ui/Paginacao';
 import type { Key, ReactNode } from 'react';
 
 export interface DataTableColumn<Row> {
@@ -34,7 +36,8 @@ export function DataTable<Row>({
   footer,
 }: DataTableProps<Row>) {
   const captionId = useId();
-  const rows = state.status === 'ready' ? state.rows : [];
+  const paginacao = usePaginacao(state.status === 'ready' ? state.rows : [], 10);
+  const rows = paginacao.itens;
   const message = state.status === 'loading' ? 'Carregando…'
     : state.status === 'error' ? state.message : emptyMessage;
 
@@ -79,7 +82,12 @@ export function DataTable<Row>({
           </tbody>
         </table>
       </div>
-      {state.status === 'ready' && footer && <div className="border-t border-outline p-4">{footer}</div>}
+      {state.status === 'ready' && (footer || paginacao.totalPaginas > 1) && (
+        <div className="space-y-3 border-t border-outline p-4">
+          {footer}
+          <Paginacao label={`Paginação: ${caption}`} {...paginacao} />
+        </div>
+      )}
     </div>
   );
 }

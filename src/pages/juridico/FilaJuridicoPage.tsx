@@ -38,7 +38,7 @@ export function FilaJuridicoPage() {
       <PageHeader title={titulo} description={descricao} />
       <div className="space-y-5">
         {resultado.status === 'ready' && <IndicadoresFilaJuridico itens={itens} />}
-        <TabelaFilaJuridico
+        <TabelaFilaJuridico key={JSON.stringify(filtros)}
           state={estadoTabela}
           total={itens.length}
           toolbar={resultado.status === 'ready' && (

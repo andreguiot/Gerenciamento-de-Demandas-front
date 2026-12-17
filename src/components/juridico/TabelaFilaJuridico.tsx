@@ -104,7 +104,7 @@ export function TabelaFilaJuridico({ state, total, toolbar }: TabelaFilaJuridico
       emptyMessage={total === 0 ? 'Nenhuma demanda em aberto na fila.' : 'Nenhuma demanda corresponde aos filtros selecionados.'}
       footer={state.status === 'ready' && (
         <div className="flex flex-wrap justify-between gap-2 text-sm text-on-surface-muted">
-          <p role="status">Exibindo {state.rows.length} de {total} {total === 1 ? 'demanda' : 'demandas'}</p>
+          <p role="status">{state.rows.length} de {total} {total === 1 ? 'demanda' : 'demandas'}</p>
           <p>Ordem de atendimento de P1 a P4, seguida das demandas sem prioridade.</p>
         </div>
       )}
