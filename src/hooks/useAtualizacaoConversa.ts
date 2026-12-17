@@ -46,6 +46,7 @@ export function useAtualizacaoConversa<T extends SolicitacaoDetalhe>(
             headers: { Authorization: `Bearer ${sessao.accessToken}`, Accept: 'text/event-stream' }, signal: controller.signal,
           });
           if (resposta.status === 401) { encerrarSessao(); return; }
+          if (resposta.status === 403) return;
           if (!resposta.ok || !resposta.body) throw new Error('Conexão indisponível');
           const leitor = resposta.body.pipeThrough(new TextDecoderStream()).getReader();
           let buffer = '';
