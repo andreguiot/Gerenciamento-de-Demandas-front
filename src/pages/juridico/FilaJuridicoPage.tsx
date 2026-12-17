@@ -36,7 +36,6 @@ export function FilaJuridicoPage({ concluidas = false }: { concluidas?: boolean 
     <>
       <PageHeader title={concluidas ? "Demandas concluídas" : titulo} description={concluidas ? undefined : "Acompanhe a ordem de atendimento das demandas em análise."} />
       <div className="space-y-5">
-        {!concluidas && resultado.status === 'ready' && <IndicadoresFilaJuridico itens={itens} />}
         <TabelaFilaJuridico key={JSON.stringify(filtros)}
           state={estadoTabela}
           total={itens.length}
