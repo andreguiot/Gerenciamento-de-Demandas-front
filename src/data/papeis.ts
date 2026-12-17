@@ -32,3 +32,6 @@ export function caminhoDetalhePedido(id: string) {
 export function caminhoDemandaJuridica(id: string) {
   return `${paineis.ATENDENTE_JURIDICO.caminho}/${encodeURIComponent(id)}`;
 }
+
+export const juridicoKanban = '/juridico/kanban';
+export const juridicoConcluidas = '/juridico/concluidas';

@@ -5,3 +5,8 @@ export async function listarFilaJuridico(signal: AbortSignal) {
   const { data } = await api.get<ItemFilaJuridico[]>('/juridico/fila', { signal });
   return data;
 }
+
+export async function listarDemandasConcluidas(signal: AbortSignal) {
+  const { data } = await api.get<ItemFilaJuridico[]>('/juridico/fila/concluidas', { signal });
+  return data;
+}

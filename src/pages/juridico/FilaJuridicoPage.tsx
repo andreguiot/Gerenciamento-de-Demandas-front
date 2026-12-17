@@ -9,12 +9,12 @@ import { Button } from '../../components/ui/Button';
 import { filtrarFila } from '../../data/filaJuridico';
 import { paineis } from '../../data/papeis';
 import { useConsulta } from '../../hooks/useConsulta';
-import { listarFilaJuridico } from '../../services/filaJuridico';
+import { listarDemandasConcluidas, listarFilaJuridico } from '../../services/filaJuridico';
 import type { FiltrosFilaJuridico as ValoresDosFiltros, ItemFilaJuridico } from '../../types/filaJuridico';
 
-export function FilaJuridicoPage() {
+export function FilaJuridicoPage({ concluidas = false }: { concluidas?: boolean }) {
   const [filtros, setFiltros] = useState<ValoresDosFiltros>({ busca: '', prioridade: '', status: '', escopoId: '' });
-  const { resultado, recarregar } = useConsulta(listarFilaJuridico);
+  const { resultado, recarregar } = useConsulta(concluidas ? listarDemandasConcluidas : listarFilaJuridico);
   const itens = resultado.status === 'ready' ? resultado.data : [];
   const escopos = Array.from(new Map(itens.map(({ escopoId, escopoNome }) => [escopoId, escopoNome])))
     .map(([id, nome]) => ({ id, nome }))
@@ -35,13 +35,13 @@ export function FilaJuridicoPage() {
 
   return (
     <>
-      <PageHeader title={titulo} description={descricao} />
+      <PageHeader title={concluidas ? "Demandas concluídas" : titulo} description={concluidas ? undefined : descricao} />
       <div className="space-y-5">
-        {resultado.status === 'ready' && <IndicadoresFilaJuridico itens={itens} />}
+        {!concluidas && resultado.status === 'ready' && <IndicadoresFilaJuridico itens={itens} />}
         <TabelaFilaJuridico key={JSON.stringify(filtros)}
           state={estadoTabela}
           total={itens.length}
-          toolbar={resultado.status === 'ready' && (
+          toolbar={!concluidas && resultado.status === 'ready' && (
             <FiltrosFilaJuridico filtros={filtros} escopos={escopos} onFiltros={setFiltros} />
           )}
         />

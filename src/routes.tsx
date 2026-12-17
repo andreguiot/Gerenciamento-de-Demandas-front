@@ -1,9 +1,10 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { PainelProtegido } from './components/auth/PainelProtegido';
-import { abrirDemanda, paineis } from './data/papeis';
+import { abrirDemanda, juridicoConcluidas, juridicoKanban, paineis } from './data/papeis';
 import { InicioPage } from './pages/InicioPage';
 import { DetalheDemandaJuridicaPage } from './pages/juridico/DetalheDemandaJuridicaPage';
 import { FilaJuridicoPage } from './pages/juridico/FilaJuridicoPage';
+import { KanbanJuridicoPage } from './pages/juridico/KanbanJuridicoPage';
 import { AbrirDemandaPage } from './pages/solicitante/AbrirDemandaPage';
 import { DetalhePedidoPage } from './pages/solicitante/DetalhePedidoPage';
 import { MeusPedidosPage } from './pages/solicitante/MeusPedidosPage';
@@ -21,6 +22,8 @@ export function AppRoutes() {
         <Route path={abrirDemanda.caminho} element={<AbrirDemandaPage />} />
       </Route>
       <Route element={<PainelProtegido papel="ATENDENTE_JURIDICO" />}>
+        <Route path={juridicoKanban} element={<KanbanJuridicoPage />} />
+        <Route path={juridicoConcluidas} element={<FilaJuridicoPage concluidas />} />
         <Route
           path={paineis.ATENDENTE_JURIDICO.caminho}
           element={<FilaJuridicoPage />}
