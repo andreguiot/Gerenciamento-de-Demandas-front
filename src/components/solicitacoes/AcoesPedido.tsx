@@ -35,7 +35,7 @@ export function AcoesPedido({ pedido, onAtualizar, onRecarregar }: AcoesPedidoPr
   const emAndamento = useRef(false);
   const confirmacao = useRef<HTMLDialogElement>(null);
   const pedidoAberto = pedido.status !== 'CONCLUIDA' && pedido.status !== 'CANCELADA_PELO_SOLICITANTE';
-  const podeComplementar = pedido.status === 'AGUARDANDO_SOLICITANTE';
+  const podeComplementar = pedido.conversaAberta;
 
   async function atualizar(tipo: 'complemento' | 'cancelamento') {
     if (emAndamento.current) return;
@@ -96,6 +96,7 @@ export function AcoesPedido({ pedido, onAtualizar, onRecarregar }: AcoesPedidoPr
             </fieldset>
           </form>
         )}
+        {!podeComplementar && <p className="text-sm text-on-surface-muted">A conversa está encerrada.</p>}
         <Button variant="secondary" disabled={ocupado} onClick={onRecarregar}>Atualizar conversa</Button>
       </ConversaPedido>
       {pedido.atendimento && (

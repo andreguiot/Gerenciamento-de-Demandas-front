@@ -32,6 +32,11 @@ export async function solicitarComplemento(id: string, pendencia: string) {
   return data;
 }
 
+export async function encerrarConversa(id: string) {
+  const { data } = await api.patch<DemandaJuridica>(`${caminhoDemanda(id)}/conversa/encerramento`);
+  return data;
+}
+
 export async function registrarDependencia(id: string, area: string, pendencia: string) {
   const { data } = await api.post<DemandaJuridica>(`${caminhoDemanda(id)}/dependencias`, { area, pendencia });
   return data;

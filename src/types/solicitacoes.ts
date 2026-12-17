@@ -18,6 +18,7 @@ export interface SolicitacaoResumo {
 }
 
 export interface SolicitacaoDetalhe extends SolicitacaoResumo {
+  conversaAberta: boolean;
   dadosFormulario: Record<string, string>;
   respostasChecklist: (PerguntaChecklist & { resposta: boolean })[];
   pendencia: string | null;

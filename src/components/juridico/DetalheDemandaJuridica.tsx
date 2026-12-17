@@ -2,7 +2,7 @@ import { Play, RefreshCw } from 'lucide-react';
 import { statusFila } from '../../data/filaJuridico';
 import { useFocoFragmento } from '../../hooks/useFocoFragmento';
 import { useTratamentoJuridico } from '../../hooks/useTratamentoJuridico';
-import { baixarAnexoJuridico, iniciarAnaliseJuridica } from '../../services/demandaJuridica';
+import { baixarAnexoJuridico, encerrarConversa, iniciarAnaliseJuridica } from '../../services/demandaJuridica';
 import type { DemandaJuridica } from '../../types/demandaJuridica';
 import { PageHeader } from '../PageHeader';
 import { AnexosPedido } from '../solicitacoes/AnexosPedido';
@@ -90,6 +90,13 @@ export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJu
             )}
             {pedido.status === 'AGUARDANDO_SOLICITANTE' && (
               <p className="text-sm text-on-surface-muted">Aguardando resposta do solicitante.</p>
+            )}
+            {pedido.conversaAberta && (
+              <Button variant="secondary" disabled={ocupado} onClick={() => void executar(async () => {
+                setPedido(await encerrarConversa(pedido.id));
+              }, 'Conversa encerrada.')}>
+                Encerrar conversa
+              </Button>
             )}
           </ConversaPedido>
           {emAberto && (
