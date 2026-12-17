@@ -1,5 +1,4 @@
-import { opcoesPrioridade, prioridadeFila, statusFila } from '../../data/filaJuridico';
-import { statusSolicitacao } from '../../data/statusSolicitacao';
+import { opcoesPrioridade, prioridadeFila } from '../../data/filaJuridico';
 import type { FiltrosFilaJuridico as ValoresDosFiltros } from '../../types/filaJuridico';
 import { FilterBar } from '../FilterBar';
 import { Select } from '../ui/Controls';
@@ -29,18 +28,6 @@ export function FiltrosFilaJuridico({ filtros, escopos, onFiltros }: FiltrosFila
         <option value="">Todas as prioridades</option>
         <option value="SEM_PRIORIDADE">Aguardando priorização</option>
         {opcoesPrioridade.map((nivel) => <option key={nivel} value={nivel}>{prioridadeFila[nivel].rotulo}</option>)}
-      </Select>
-      <Select
-        className="min-w-0 flex-1 basis-44"
-        aria-label="Filtrar por status"
-        value={filtros.status}
-        onChange={({ currentTarget }) => {
-          const status = statusFila.find((item) => item === currentTarget.value) ?? '';
-          onFiltros({ ...filtros, status });
-        }}
-      >
-        <option value="">Todos os status</option>
-        {statusFila.map((status) => <option key={status} value={status}>{statusSolicitacao[status].rotulo}</option>)}
       </Select>
       <Select
         className="min-w-0 flex-1 basis-44"

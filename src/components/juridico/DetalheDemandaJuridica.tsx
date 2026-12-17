@@ -79,7 +79,7 @@ export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJu
           <DependenciasDemanda dependencias={pedido.dependencias} />
           <HistoricoPedido pedido={pedido} movimentosAdicionais={movimentos} baixarAnexo={baixarAnexoJuridico} />
         </div>
-        <aside aria-label="Andamento e tratamento jurídico" className="space-y-4 lg:col-start-2 lg:row-start-1">
+        <aside id="tratamento" aria-label="Andamento e tratamento jurídico" className="space-y-4 lg:col-start-2 lg:row-start-1">
           {pedido.status === 'AGUARDANDO_SOLICITANTE' && (
             <SecaoPedido titulo="Aguardando complemento do solicitante">
               {pedido.pendencia && <p className="text-sm whitespace-pre-wrap wrap-break-word">{pedido.pendencia}</p>}

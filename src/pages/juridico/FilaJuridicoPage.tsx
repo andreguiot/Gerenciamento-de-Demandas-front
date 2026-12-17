@@ -15,11 +15,11 @@ import type { FiltrosFilaJuridico as ValoresDosFiltros, ItemFilaJuridico } from 
 export function FilaJuridicoPage({ concluidas = false }: { concluidas?: boolean }) {
   const [filtros, setFiltros] = useState<ValoresDosFiltros>({ busca: '', prioridade: '', status: '', escopoId: '' });
   const { resultado, recarregar } = useConsulta(concluidas ? listarDemandasConcluidas : listarFilaJuridico);
-  const itens = resultado.status === 'ready' ? resultado.data : [];
+  const itens = resultado.status === 'ready' ? resultado.data.filter(({ status }) => concluidas || status === 'EM_ANALISE') : [];
   const escopos = Array.from(new Map(itens.map(({ escopoId, escopoNome }) => [escopoId, escopoNome])))
     .map(([id, nome]) => ({ id, nome }))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
-  const { titulo, descricao } = paineis.ATENDENTE_JURIDICO;
+  const { titulo } = paineis.ATENDENTE_JURIDICO;
   let estadoTabela: DataTableState<ItemFilaJuridico> = { status: 'loading' };
 
   if (resultado.status === 'ready') {
@@ -35,12 +35,13 @@ export function FilaJuridicoPage({ concluidas = false }: { concluidas?: boolean 
 
   return (
     <>
-      <PageHeader title={concluidas ? "Demandas concluídas" : titulo} description={concluidas ? undefined : descricao} />
+      <PageHeader title={concluidas ? "Demandas concluídas" : titulo} description={concluidas ? undefined : "Acompanhe a ordem de atendimento das demandas em análise."} />
       <div className="space-y-5">
         {!concluidas && resultado.status === 'ready' && <IndicadoresFilaJuridico itens={itens} />}
         <TabelaFilaJuridico key={JSON.stringify(filtros)}
           state={estadoTabela}
           total={itens.length}
+          concluidas={concluidas}
           toolbar={!concluidas && resultado.status === 'ready' && (
             <FiltrosFilaJuridico filtros={filtros} escopos={escopos} onFiltros={setFiltros} />
           )}
