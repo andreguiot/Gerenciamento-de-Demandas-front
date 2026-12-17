@@ -11,6 +11,11 @@ export async function listarMeusPedidos(signal: AbortSignal) {
   return data;
 }
 
+export async function listarConversas(signal: AbortSignal) {
+  const { data } = await api.get<(SolicitacaoResumo & { conversaAberta: boolean })[]>('/solicitacoes/conversas', { signal });
+  return data;
+}
+
 export async function consultarMeuPedido(id: string, signal: AbortSignal) {
   const { data } = await api.get<SolicitacaoDetalhe>(caminhoSolicitacao(id), { signal });
   return data;

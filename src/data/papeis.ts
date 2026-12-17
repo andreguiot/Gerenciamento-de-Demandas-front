@@ -1,6 +1,7 @@
 import type { Papel, UsuarioAutenticado } from '../types/auth';
 
 export const abrirDemanda = { caminho: '/solicitante/abrir-demanda', titulo: 'Abrir demanda' };
+export const conversasSolicitante = '/solicitante/chats';
 
 export const paineis = {
   SOLICITANTE: {
