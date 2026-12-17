@@ -21,7 +21,7 @@ export interface DadosPriorizacao {
   prioridade: NivelPrioridade;
   ordemNoNivel: number;
   esforcoEstimadoHoras: number;
-  justificativa: string;
+  justificativa?: string;
 }
 
 export interface PriorizacaoRegistrada extends DadosPriorizacao {

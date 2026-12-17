@@ -23,6 +23,7 @@ type PrioridadeAtual = Pick<ItemFilaJuridico, 'prioridade' | 'ordemNoNivel' | 'e
 function FormularioPriorizacao({ id, ocupado, executar, inicial }: PriorizacaoProps & { inicial?: PrioridadeAtual }) {
   const [atual, setAtual] = useState(inicial);
   const [erro, setErro] = useState<string>();
+  const [incluirJustificativa, setIncluirJustificativa] = useState(false);
 
   function enviar(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,16 +33,16 @@ function FormularioPriorizacao({ id, ocupado, executar, inicial }: PriorizacaoPr
     const ordemNoNivel = Number(valores.get('ordem'));
     const esforcoEstimadoHoras = Number(valores.get('esforco'));
     const justificativa = String(valores.get('justificativa') ?? '').trim();
-    if (!prioridade || !justificativa) {
-      setErro('Escolha a prioridade e informe o motivo da decisão.');
+    if (!prioridade || (incluirJustificativa && !justificativa)) {
+      setErro('Escolha a prioridade e preencha a justificativa selecionada.');
       return;
     }
     setErro(undefined);
     void executar(async () => {
-      const decisao = await registrarPriorizacao(id, { prioridade, ordemNoNivel, esforcoEstimadoHoras, justificativa });
+      const decisao = await registrarPriorizacao(id, { prioridade, ordemNoNivel, esforcoEstimadoHoras, justificativa: justificativa || undefined });
       const campo = form.elements.namedItem('justificativa');
       if (campo instanceof HTMLTextAreaElement) campo.value = '';
-      setAtual({ ...decisao, priorizadaEm: decisao.registradaEm });
+      setAtual({ ...decisao, justificativa: decisao.justificativa ?? null, priorizadaEm: decisao.registradaEm });
     }, 'Priorização registrada na fila.');
   }
 
@@ -79,9 +80,15 @@ function FormularioPriorizacao({ id, ocupado, executar, inicial }: PriorizacaoPr
           <FormField label="Esforço estimado em horas" required>
             {(props) => <Input {...props} name="esforco" type="number" min={0.01} max={99999999.99} step={0.01} defaultValue={atual?.esforcoEstimadoHoras ?? ''} />}
           </FormField>
-          <FormField label="Justificativa" required error={erro}>
-            {(props) => <Textarea {...props} name="justificativa" rows={3} maxLength={2000} onChange={() => setErro(undefined)} />}
-          </FormField>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={incluirJustificativa} onChange={(event) => setIncluirJustificativa(event.target.checked)} />
+            Adicionar justificativa
+          </label>
+          {incluirJustificativa && (
+            <FormField label="Justificativa" required error={erro}>
+              {(props) => <Textarea {...props} name="justificativa" rows={3} maxLength={2000} onChange={() => setErro(undefined)} />}
+            </FormField>
+          )}
           <Button type="submit">{ocupado ? 'Aguarde…' : prioridade ? 'Salvar ajuste' : 'Registrar priorização'}</Button>
         </fieldset>
       </form>
