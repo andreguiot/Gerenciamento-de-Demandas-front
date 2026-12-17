@@ -6,6 +6,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { FiltrosMeusPedidos } from '../../components/solicitacoes/FiltrosMeusPedidos';
 import type { FiltroStatusPedido } from '../../components/solicitacoes/FiltrosMeusPedidos';
 import { TabelaMeusPedidos } from '../../components/solicitacoes/TabelaMeusPedidos';
+import { KanbanMeusPedidos } from '../../components/solicitacoes/KanbanMeusPedidos';
 import { Button, LinkButton } from '../../components/ui/Button';
 import { abrirDemanda, paineis } from '../../data/papeis';
 import { aguardaResposta } from '../../data/statusSolicitacao';
@@ -17,6 +18,7 @@ import type { SolicitacaoResumo } from '../../types/solicitacoes';
 export function MeusPedidosPage() {
   const { resultado, recarregar } = useConsulta(listarMeusPedidos);
   const [busca, setBusca] = useState('');
+  const [visualizacao, setVisualizacao] = useState<'tabela' | 'kanban'>('tabela');
   const [filtro, setFiltro] = useState<FiltroStatusPedido>('');
   const [tipoSelecionado, setTipoSelecionado] = useState('');
   const termo = textoDeBusca(busca.trim().replace(/^#\s*/, ''));
@@ -57,27 +59,35 @@ export function MeusPedidosPage() {
           </LinkButton>
         )}
       />
-      <div className="mb-5">
-        <FiltrosMeusPedidos
-          busca={busca}
-          filtro={filtro}
-          tipoSelecionado={tipoSelecionado}
-          tipos={tipos}
-          pendentes={resultado.status === 'ready'
-            ? pedidos.filter(({ status }) => status === 'AGUARDANDO_SOLICITANTE').length
-            : null}
-          onBusca={setBusca}
-          onFiltro={setFiltro}
-          onTipo={setTipoSelecionado}
-        />
+      <div className="mb-4 flex gap-2" role="group" aria-label="Visualização dos pedidos">
+        <Button variant={visualizacao === 'tabela' ? 'primary' : 'secondary'} aria-pressed={visualizacao === 'tabela'} onClick={() => setVisualizacao('tabela')}>Tabela</Button>
+        <Button variant={visualizacao === 'kanban' ? 'primary' : 'secondary'} aria-pressed={visualizacao === 'kanban'} onClick={() => setVisualizacao('kanban')}>Kanban</Button>
       </div>
-      <TabelaMeusPedidos key={JSON.stringify([busca, filtro, tipoSelecionado])}
+      {visualizacao === 'tabela' && (
+        <div className="mb-4">
+          <FiltrosMeusPedidos
+            busca={busca}
+            filtro={filtro}
+            tipoSelecionado={tipoSelecionado}
+            tipos={tipos}
+            pendentes={resultado.status === 'ready'
+              ? pedidos.filter(({ status }) => status === 'AGUARDANDO_SOLICITANTE').length
+              : null}
+            onBusca={setBusca}
+            onFiltro={setFiltro}
+            onTipo={setTipoSelecionado}
+          />
+        </div>
+      )}
+      {visualizacao === 'kanban' && resultado.status === 'ready' ? (
+        <KanbanMeusPedidos pedidos={pedidos} />
+      ) : <TabelaMeusPedidos key={JSON.stringify([busca, filtro, tipoSelecionado])}
         state={estadoTabela}
         total={pedidos.length}
         emptyMessage={pedidos.length === 0
           ? 'Você ainda não abriu nenhum pedido.'
           : 'Nenhum pedido corresponde aos filtros selecionados.'}
-      />
+      />}
     </>
   );
 }

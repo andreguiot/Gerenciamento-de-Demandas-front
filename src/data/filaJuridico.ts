@@ -27,7 +27,7 @@ export function filtrarFila(itens: readonly ItemFilaJuridico[], filtros: Filtros
 
   // A posição é definida pelo Jurídico na fila geral, inclusive quando há filtros ativos.
   return itens.filter((item) => (
-    (!filtros.prioridade || (item.prioridade ?? 'SEM_PRIORIDADE') === filtros.prioridade)
+    (!filtros.antecipados || item.ajusteFila?.antecipado)
     && (!filtros.status || item.status === filtros.status)
     && (!filtros.escopoId || item.escopoId === filtros.escopoId)
     && (item.id.includes(termo) || textoDeBusca(item.tipoDemandaNome).includes(termo)

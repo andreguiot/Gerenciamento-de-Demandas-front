@@ -4,6 +4,8 @@ export type NivelPrioridade = 'P1' | 'P2' | 'P3' | 'P4';
 export type SituacaoPrazo = 'SEM_PRAZO' | 'VENCIDA' | 'VENCE_HOJE' | 'VENCE_NESTA_SEMANA' | 'NO_PRAZO';
 
 export interface ItemFilaJuridico extends SolicitacaoResumo {
+  posicaoFila: number;
+  ajusteFila: { antecipado: boolean; motivo: string; autor: string; registradoEm: string } | null;
   solicitanteNome: string;
   escopoId: string;
   escopoNome: string;
@@ -18,7 +20,7 @@ export interface ItemFilaJuridico extends SolicitacaoResumo {
 
 export interface FiltrosFilaJuridico {
   busca: string;
-  prioridade: NivelPrioridade | 'SEM_PRIORIDADE' | '';
+  antecipados: boolean;
   status: StatusSolicitacao | '';
   escopoId: string;
 }

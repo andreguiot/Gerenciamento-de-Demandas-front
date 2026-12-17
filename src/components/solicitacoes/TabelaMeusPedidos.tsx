@@ -19,7 +19,7 @@ export function TabelaMeusPedidos({ state, total, emptyMessage }: TabelaMeusPedi
       cell: ({ id }) => <span className="font-mono font-semibold text-accent">#{id}</span>,
     },
     {
-      id: 'tipo', header: 'Tipo de demanda',
+      id: 'tipo', header: 'Tipo de chamado',
       cell: ({ tipoDemandaNome }) => <span className="font-semibold">{tipoDemandaNome}</span>,
     },
     { id: 'status', header: 'Status', cell: ({ status }) => <StatusPedido solicitante status={status} /> },
@@ -28,18 +28,18 @@ export function TabelaMeusPedidos({ state, total, emptyMessage }: TabelaMeusPedi
       cell: ({ criadaEm }) => <time dateTime={criadaEm}>{formatarData(criadaEm)}</time>,
     },
     {
-      id: 'prazo', header: 'Prazo solicitado', nowrap: true,
-      cell: ({ dataLimite }) => dataLimite ? <time dateTime={dataLimite}>{formatarData(dataLimite)}</time> : 'Sem prazo',
+      id: 'prazo', header: 'Prazo de atendimento', nowrap: true,
+      cell: ({ prazoAtendimento }) => <time dateTime={prazoAtendimento}>{formatarData(prazoAtendimento)}</time>,
     },
     {
       id: 'acoes', header: 'Ações', align: 'end', nowrap: true,
       cell: (pedido) => (
         <Link
           to={caminhoDetalhePedido(pedido.id)}
-          aria-label={`Ver detalhes do pedido ${pedido.id}`}
+          aria-label={`Visualizar pedido ${pedido.id}`}
           className="rounded px-2 py-1.5 font-semibold text-primary hover:bg-surface-subtle hover:underline"
         >
-          Ver detalhes
+          Visualizar pedido
         </Link>
       ),
     },
@@ -51,9 +51,10 @@ export function TabelaMeusPedidos({ state, total, emptyMessage }: TabelaMeusPedi
       columns={colunas}
       state={state}
       rowKey={({ id }) => id}
+      pageSize={6}
       emptyMessage={emptyMessage}
       footer={state.status === 'ready' && (
-        <p role="status" className="text-sm text-on-surface-muted">
+        <p role="status" className="text-xs text-on-surface-muted">
           {state.rows.length} de {total} {total === 1 ? 'pedido' : 'pedidos'}
         </p>
       )}

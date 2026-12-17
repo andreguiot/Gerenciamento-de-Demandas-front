@@ -17,8 +17,12 @@ export function DadosPedido({ pedido, titulo = 'Dados enviados', children }: {
           <dd><time dateTime={pedido.criadaEm}>{formatarData(pedido.criadaEm)}</time></dd>
         </div>
         <div>
-          <dt className="font-semibold text-primary">Prazo solicitado</dt>
-          <dd>{pedido.dataLimite ? <time dateTime={pedido.dataLimite}>{formatarData(pedido.dataLimite)}</time> : 'Sem prazo'}</dd>
+          <dt className="font-semibold text-primary">Data desejada</dt>
+          <dd>{pedido.dataLimite ? <time dateTime={pedido.dataLimite}>{formatarData(pedido.dataLimite)}</time> : 'Não informada'}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold text-primary">Prazo de atendimento</dt>
+          <dd><time dateTime={pedido.prazoAtendimento}>{formatarData(pedido.prazoAtendimento)}</time></dd>
         </div>
         {Object.entries(pedido.dadosFormulario).map(([codigo, valor]) => (
           <div key={codigo} className="min-w-0">

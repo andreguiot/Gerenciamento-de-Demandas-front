@@ -12,15 +12,15 @@ import { PriorizacaoDemanda } from './PriorizacaoDemanda';
 const acoes = {
   priorizar: 'Priorizar',
   resolver: 'Registrar retorno',
-  concluir: 'Concluir demanda',
+  concluir: 'Concluir chamado',
 } as const;
 
 type Acao = keyof typeof acoes;
 type AcaoAtendimento = Exclude<Acao, 'priorizar'>;
 
 const formularios = {
-  resolver: { campo: 'Resposta recebida', max: 2000, sucesso: 'Retorno registrado. A demanda voltou para análise.' },
-  concluir: { campo: 'Resposta final ao solicitante', max: 4000, sucesso: 'Demanda concluída.' },
+  resolver: { campo: 'Resposta recebida', max: 2000, sucesso: 'Retorno registrado. O chamado voltou para análise.' },
+  concluir: { campo: 'Resposta final ao solicitante', max: 4000, sucesso: 'Chamado concluído.' },
 } as const;
 
 interface TratamentoProps {
@@ -74,7 +74,7 @@ function FormularioAtendimento({ acao, pedido, ocupado, executar, onAtualizar }:
         <FormField label={configuracao.campo} required error={erro}>
           {(props) => <Textarea {...props} name="mensagem" maxLength={configuracao.max} />}
         </FormField>
-        {acao === 'concluir' && <p className="text-sm text-on-surface-muted">A resposta ficará disponível ao solicitante e a demanda sairá da fila ativa.</p>}
+        {acao === 'concluir' && <p className="text-sm text-on-surface-muted">A resposta ficará disponível ao solicitante e o chamado sairá da fila ativa.</p>}
         <Button type="submit">{ocupado ? 'Aguarde…' : acoes[acao]}</Button>
       </fieldset>
     </form>

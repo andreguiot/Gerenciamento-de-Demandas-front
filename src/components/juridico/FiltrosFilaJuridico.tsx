@@ -1,4 +1,3 @@
-import { opcoesPrioridade, prioridadeFila } from '../../data/filaJuridico';
 import type { FiltrosFilaJuridico as ValoresDosFiltros } from '../../types/filaJuridico';
 import { FilterBar } from '../FilterBar';
 import { Select } from '../ui/Controls';
@@ -15,20 +14,11 @@ export function FiltrosFilaJuridico({ filtros, escopos, onFiltros }: FiltrosFila
       label="Filtros da fila do Jurídico"
       search={{ label: 'Buscar por ID, tipo ou solicitante', value: filtros.busca, onChange: (busca) => onFiltros({ ...filtros, busca }) }}
     >
-      <Select
-        className="min-w-0 flex-1 basis-44"
-        aria-label="Filtrar por prioridade"
-        value={filtros.prioridade}
-        onChange={({ currentTarget }) => {
-          const valor = currentTarget.value;
-          const prioridade = valor === 'SEM_PRIORIDADE' ? valor : opcoesPrioridade.find((nivel) => nivel === valor) ?? '';
-          onFiltros({ ...filtros, prioridade });
-        }}
-      >
-        <option value="">Todas as prioridades</option>
-        <option value="SEM_PRIORIDADE">Aguardando priorização</option>
-        {opcoesPrioridade.map((nivel) => <option key={nivel} value={nivel}>{prioridadeFila[nivel].rotulo}</option>)}
-      </Select>
+      <label className="flex items-center gap-2 text-sm">
+        <input type="checkbox" checked={filtros.antecipados}
+          onChange={({ currentTarget }) => onFiltros({ ...filtros, antecipados: currentTarget.checked })} />
+        Apenas antecipados
+      </label>
       <Select
         className="min-w-0 flex-1 basis-44"
         aria-label="Filtrar por escopo solicitante"

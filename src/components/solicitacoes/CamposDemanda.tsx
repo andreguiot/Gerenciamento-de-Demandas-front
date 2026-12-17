@@ -49,9 +49,9 @@ export function CamposDemanda({ formulario, erro }: CamposDemandaProps) {
         );
       })}
       <FormField
-        label="Data-limite do pedido"
+        label="Data desejada"
         required={formulario.dataLimiteObrigatoria}
-        description={formulario.dataLimiteObrigatoria ? undefined : 'Opcional'}
+        description="Informe quando gostaria de receber a resposta. A fila segue o prazo de atendimento do tipo de chamado."
       >
         {(props) => <Input {...props} name={nomeDataLimite} type="date" min="0001-01-01" max="9999-12-31" />}
       </FormField>

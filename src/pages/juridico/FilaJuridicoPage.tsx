@@ -12,9 +12,9 @@ import { listarDemandasConcluidas, listarFilaJuridico } from '../../services/fil
 import type { FiltrosFilaJuridico as ValoresDosFiltros, ItemFilaJuridico } from '../../types/filaJuridico';
 
 export function FilaJuridicoPage({ concluidas = false }: { concluidas?: boolean }) {
-  const [filtros, setFiltros] = useState<ValoresDosFiltros>({ busca: '', prioridade: '', status: '', escopoId: '' });
+  const [filtros, setFiltros] = useState<ValoresDosFiltros>({ busca: '', antecipados: false, status: '', escopoId: '' });
   const { resultado, recarregar } = useConsulta(concluidas ? listarDemandasConcluidas : listarFilaJuridico);
-  const itens = resultado.status === 'ready' ? resultado.data.filter(({ status }) => concluidas || status === 'EM_ANALISE') : [];
+  const itens = resultado.status === 'ready' ? resultado.data : [];
   const escopos = Array.from(new Map(itens.map(({ escopoId, escopoNome }) => [escopoId, escopoNome])))
     .map(([id, nome]) => ({ id, nome }))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
@@ -34,7 +34,7 @@ export function FilaJuridicoPage({ concluidas = false }: { concluidas?: boolean 
 
   return (
     <>
-      <PageHeader title={concluidas ? "Demandas concluídas" : titulo} description={concluidas ? undefined : "Acompanhe a ordem de atendimento das demandas em análise."} />
+      <PageHeader title={concluidas ? "Chamados concluídos" : titulo} description={concluidas ? undefined : "A fila segue o prazo de atendimento. Chamados antecipados pelo Jurídico aparecem primeiro."} />
       <div className="space-y-5">
         <TabelaFilaJuridico key={JSON.stringify(filtros)}
           state={estadoTabela}

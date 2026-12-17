@@ -22,11 +22,11 @@ export function DetalheDemandaJuridicaPage() {
         <ArrowLeft size={17} aria-hidden="true" />
         Voltar para a Fila do Jurídico
       </Link>
-      {resultado.status !== 'ready' && <PageHeader title="Detalhe da demanda" />}
-      {resultado.status === 'loading' && <p role="status" className="text-on-surface-muted">Carregando a demanda…</p>}
+      {resultado.status !== 'ready' && <PageHeader title="Detalhe do chamado" />}
+      {resultado.status === 'loading' && <p role="status" className="text-on-surface-muted">Carregando o chamado…</p>}
       {resultado.status === 'error' && (
         <div className="max-w-xl space-y-3 rounded-xl border border-outline bg-white p-5">
-          <p role="alert">{indisponivel ? 'Esta demanda não está disponível para sua conta.' : 'Não foi possível consultar a demanda.'}</p>
+          <p role="alert">{indisponivel ? 'Este chamado não está disponível para sua conta.' : 'Não foi possível consultar o chamado.'}</p>
           {!indisponivel && <Button variant="secondary" onClick={recarregar}>Tentar novamente</Button>}
         </div>
       )}

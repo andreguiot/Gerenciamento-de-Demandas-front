@@ -38,7 +38,7 @@ export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJu
   return (
     <>
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span className="font-mono text-sm font-semibold text-accent">Demanda #{pedido.id}</span>
+        <span className="font-mono text-sm font-semibold text-accent">Chamado #{pedido.id}</span>
         <StatusPedido status={pedido.status} />
       </div>
       <PageHeader
@@ -47,7 +47,7 @@ export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJu
           <>
             <Button variant="secondary" disabled={ocupado} onClick={recarregar}>
               <RefreshCw size={17} aria-hidden="true" />
-              Atualizar demanda
+              Atualizar chamado
             </Button>
             {pedido.status === 'RECEBIDA' && (
               <Button disabled={ocupado} onClick={() => void executar(async () => {
