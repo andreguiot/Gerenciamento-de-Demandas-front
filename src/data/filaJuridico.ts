@@ -16,9 +16,9 @@ export const statusFila = [
 
 export const prazoFila = {
   SEM_PRAZO: { rotulo: 'Sem prazo' },
-  VENCIDA: { rotulo: 'Vencida', tom: 'danger' },
-  VENCE_HOJE: { rotulo: 'Vence hoje', tom: 'warning' },
-  VENCE_NESTA_SEMANA: { rotulo: 'Vence nesta semana', tom: 'warning' },
+  VENCIDA: { rotulo: 'Vencido', tom: 'danger' },
+  VENCE_HOJE: { rotulo: 'Vence hoje', tom: 'urgent' },
+  VENCE_NESTA_SEMANA: { rotulo: 'Vence esta semana', tom: 'warning' },
   NO_PRAZO: { rotulo: 'No prazo' },
 } as const satisfies Record<SituacaoPrazo, { rotulo: string; tom?: string }>;
 
