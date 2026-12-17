@@ -20,7 +20,7 @@ import { TratamentoDemanda } from './TratamentoDemanda';
 
 export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJuridica; recarregar: () => void }) {
   const { pedido, setPedido, ocupado, retorno, executar } = useTratamentoJuridico(dados, recarregar);
-  useAtualizacaoConversa(pedido, consultarDemandaJuridica, setPedido);
+  useAtualizacaoConversa(pedido, consultarDemandaJuridica, setPedido, true);
   const tratamento = useFocoFragmento<HTMLDivElement>('tratamento');
   const emAberto = statusFila.some((status) => status === pedido.status);
   const movimentos: MovimentoPedido[] = pedido.dependencias.flatMap((dependencia) => {
