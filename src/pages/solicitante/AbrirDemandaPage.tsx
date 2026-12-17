@@ -41,7 +41,7 @@ export function AbrirDemandaPage() {
           <CircleCheck size={24} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
           <div className="space-y-3">
             <h2 id="demanda-enviada" ref={confirmacaoRef} tabIndex={-1} className="font-heading text-xl text-primary">
-              Demanda enviada ao Jurídico
+              Chamado enviado ao Jurídico
             </h2>
             <p className="text-sm text-on-surface-muted">Pedido #{pedido.id} · {pedido.tipoDemandaNome}</p>
             <div><StatusPedido solicitante status={pedido.status} /></div>
@@ -50,15 +50,15 @@ export function AbrirDemandaPage() {
         </section>
       ) : (
         <div className="space-y-6">
-          {resultado.status === 'loading' && <p role="status" className="text-on-surface-muted">Carregando tipos de demanda…</p>}
+          {resultado.status === 'loading' && <p role="status" className="text-on-surface-muted">Carregando tipos de chamado…</p>}
           {resultado.status === 'error' && (
             <div className="max-w-xl space-y-3 rounded-xl border border-outline bg-white p-5">
-              <p role="alert">{semPermissao ? 'Sua conta não tem acesso ao catálogo de demandas.' : 'Não foi possível carregar os tipos de demanda.'}</p>
+              <p role="alert">{semPermissao ? 'Sua conta não tem acesso ao catálogo de chamados.' : 'Não foi possível carregar os tipos de chamado.'}</p>
               {!semPermissao && <Button variant="secondary" onClick={recarregar}>Tentar novamente</Button>}
             </div>
           )}
           {resultado.status === 'ready' && tipos.length === 0 && (
-            <p className="rounded-xl border border-outline bg-white p-5">Nenhum tipo de demanda está disponível para o seu escopo.</p>
+            <p className="rounded-xl border border-outline bg-white p-5">Nenhum tipo de chamado está disponível para o seu escopo.</p>
           )}
           {tipos.length > 0 && (
             <CatalogoDemandas tipos={tipos} selecionadoId={tipo?.id} bloqueado={enviando} onSelecionar={setTipoId} />

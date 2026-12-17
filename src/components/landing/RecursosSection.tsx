@@ -9,7 +9,7 @@ const recursos = [
   {
     icon: CalendarClock,
     titulo: 'Controle de prazos',
-    texto: 'A fila mostra a data-limite e destaca as demandas com prazo próximo ou vencido.',
+    texto: 'A fila mostra a data-limite e destaca os chamados com prazo próximo ou vencido.',
   },
   {
     icon: Gauge,

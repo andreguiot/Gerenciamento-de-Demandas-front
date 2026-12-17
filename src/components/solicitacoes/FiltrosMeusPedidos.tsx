@@ -23,7 +23,7 @@ export function FiltrosMeusPedidos({
   return (
     <FilterBar
       label="Filtros de pedidos"
-      search={{ label: 'Buscar por ID ou tipo de demanda', value: busca, onChange: onBusca }}
+      search={{ label: 'Buscar por ID ou tipo de chamado', value: busca, onChange: onBusca }}
       summary={pendentes !== null && (
           <Badge tone={pendentes > 0 ? 'warning' : 'neutral'}>
             {pendentes === 1 ? '1 pedido aguarda seu complemento' : `${pendentes} pedidos aguardam seu complemento`}
@@ -47,7 +47,7 @@ export function FiltrosMeusPedidos({
       </div>
       <div className="min-w-0 flex-1 basis-40">
         <Select
-          aria-label="Filtrar por tipo de demanda"
+          aria-label="Filtrar por tipo de chamado"
           value={tipoSelecionado}
           disabled={tipos.length === 0}
           onChange={(event) => onTipo(event.currentTarget.value)}

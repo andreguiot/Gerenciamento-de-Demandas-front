@@ -53,7 +53,7 @@ export function LandingLayout({ children }: LandingLayoutProps) {
             <a href="#topo" aria-label="Alocc — voltar ao início" className="inline-flex rounded-md bg-primary px-2.5 py-1.5">
               <Marca className="h-7" />
             </a>
-            <span>© {new Date().getFullYear()} Alocc Gestão de Demandas</span>
+            <span>© {new Date().getFullYear()} Alocc Gestão de Chamados</span>
           </div>
           <nav aria-label="Navegação do rodapé" className="flex flex-wrap gap-5">
             {links.map(({ href, titulo }) => (

@@ -12,11 +12,11 @@ export function CatalogoDemandas({ tipos, selecionadoId, bloqueado, onSelecionar
   return (
     <section aria-labelledby="titulo-catalogo" className="space-y-4">
       <div className="space-y-1">
-        <h2 id="titulo-catalogo" className="font-heading text-xl text-primary">Escolha o tipo de demanda</h2>
+        <h2 id="titulo-catalogo" className="font-heading text-xl text-primary">Escolha o tipo de chamado</h2>
         <p className="text-sm text-on-surface-muted">O catálogo mostra os tipos disponíveis para o seu escopo.</p>
       </div>
       <fieldset disabled={bloqueado}>
-        <legend className="sr-only">Tipo de demanda</legend>
+        <legend className="sr-only">Tipo de chamado</legend>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {tipos.map(({ id, nome, formulario }) => (
             <label

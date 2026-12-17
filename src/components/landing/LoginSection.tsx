@@ -72,7 +72,7 @@ export function LoginSection() {
         <div>
           <h2 id="titulo-acesso" className="font-heading text-3xl text-primary md:text-4xl">Acesse a plataforma</h2>
           <p className="mt-3 max-w-prose text-on-surface-muted">
-            A plataforma usa controle de acesso por papéis (RBAC). O papel define o que a conta pode fazer e o escopo define quais demandas ela pode acessar. Os escopos previstos são RH, Financeiro, Compliance, Comercial, Operações, Jurídico e Empresa.
+            A plataforma usa controle de acesso por papéis (RBAC). O papel define o que a conta pode fazer e o escopo define quais chamados ela pode acessar. Os escopos previstos são RH, Financeiro, Compliance, Comercial, Operações, Jurídico e Empresa.
           </p>
           <p className="mt-2 max-w-prose text-on-surface-muted">
             Nesta demonstração, foram usadas três contas, vinculadas a RH, Financeiro e Jurídico.

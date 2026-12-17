@@ -2,7 +2,7 @@ import { ArrowDown, ClipboardList, ListOrdered, SearchCheck } from 'lucide-react
 import fotoSala from '../../assets/sala-alocc.jpg';
 
 const destaques = [
-  { icon: ClipboardList, titulo: 'Entrada padronizada', texto: 'Formulários e checklists para cada tipo de demanda.' },
+  { icon: ClipboardList, titulo: 'Entrada padronizada', texto: 'Formulários e checklists para cada tipo de chamado.' },
   { icon: ListOrdered, titulo: 'Fila priorizada', texto: 'O atendimento é organizado por prioridade, prazo e esforço.' },
   { icon: SearchCheck, titulo: 'Rastreabilidade', texto: 'Acompanhe o status, as pendências e a resposta de cada pedido.' },
 ];
@@ -13,7 +13,7 @@ export function HeroSection() {
       <div className="landing-hero-frame mx-auto max-w-[1200px] gap-5 px-4 py-5 sm:gap-6 sm:px-6 sm:py-7">
         <div className="mx-auto flex max-w-5xl flex-col items-center gap-3 text-center sm:gap-4">
           <h1 id="titulo-landing" className="text-balance font-heading text-[clamp(1.75rem,4.5vw,3.25rem)] leading-tight tracking-tight text-primary">
-            Gestão de Demandas Corporativas
+            Gestão de Chamados Corporativos
           </h1>
           <p className="max-w-2xl text-pretty text-base leading-relaxed text-on-surface-muted sm:text-lg">
             Centralize as solicitações e necessidades da sua empresa, acompanhe prazos e pendências da abertura até a resposta.

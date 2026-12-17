@@ -21,7 +21,7 @@ interface FormularioAbrirDemandaProps {
 }
 
 function mensagemDeEnvio(erro: unknown) {
-  if (!isAxiosError<{ message?: unknown }>(erro)) return 'Não foi possível enviar a demanda.';
+  if (!isAxiosError<{ message?: unknown }>(erro)) return 'Não foi possível enviar o chamado.';
   const resposta = erro.response;
   if (!resposta || (resposta.status >= 500 && resposta.status !== 503)) {
     return 'Não foi possível confirmar o envio. Confira Meus pedidos antes de tentar novamente.';
@@ -30,7 +30,7 @@ function mensagemDeEnvio(erro: unknown) {
   if ([400, 403, 415, 503].includes(resposta.status) && typeof resposta.data?.message === 'string') {
     return resposta.data.message;
   }
-  return 'Não foi possível enviar a demanda. Revise o formulário e tente novamente.';
+  return 'Não foi possível enviar o chamado. Revise o formulário e tente novamente.';
 }
 
 export function FormularioAbrirDemanda({ tipo, formulario, enviando, onEnviando, onAberta }: FormularioAbrirDemandaProps) {
@@ -73,7 +73,7 @@ export function FormularioAbrirDemanda({ tipo, formulario, enviando, onEnviando,
     for (const pergunta of tipo.checklist) {
       const resposta = entrada.get(pergunta.codigo);
       if (pergunta.exigeConfirmacao && resposta !== 'sim') {
-        return rejeitar(pergunta.codigo, 'Confirme com “Sim” para poder enviar a demanda.');
+        return rejeitar(pergunta.codigo, 'Confirme com “Sim” para poder enviar o chamado.');
       }
       if (resposta !== null) respostas.push([pergunta.codigo, resposta === 'sim']);
     }

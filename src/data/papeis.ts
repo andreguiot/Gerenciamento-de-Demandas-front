@@ -1,6 +1,6 @@
 import type { Papel, UsuarioAutenticado } from '../types/auth';
 
-export const abrirDemanda = { caminho: '/solicitante/abrir-demanda', titulo: 'Abrir demanda' };
+export const abrirDemanda = { caminho: '/solicitante/abrir-demanda', titulo: 'Abrir chamado' };
 export const conversasSolicitante = '/solicitante/chats';
 
 export const paineis = {
@@ -13,7 +13,7 @@ export const paineis = {
   ATENDENTE_JURIDICO: {
     caminho: '/juridico/fila',
     titulo: 'Fila do Jurídico',
-    descricao: 'Acompanhe as demandas em aberto, seus prazos e a ordem de atendimento.',
+    descricao: 'Acompanhe os chamados em aberto, seus prazos e a ordem de atendimento.',
     perfil: 'Atendente jurídico',
   },
 } satisfies Record<Papel, { caminho: string; titulo: string; descricao: string; perfil: string }>;

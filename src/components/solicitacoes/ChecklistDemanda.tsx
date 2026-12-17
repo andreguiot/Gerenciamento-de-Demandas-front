@@ -36,7 +36,7 @@ export function ChecklistDemanda({ perguntas, erro }: ChecklistDemandaProps) {
   return (
     <div className="space-y-4">
       <h2 className="font-heading text-lg text-primary">Checklist de confirmação</h2>
-      {perguntas.length === 0 && <p className="text-sm text-on-surface-muted">Este tipo de demanda não tem perguntas de checklist.</p>}
+      {perguntas.length === 0 && <p className="text-sm text-on-surface-muted">Este tipo de chamado não tem perguntas de checklist.</p>}
       {perguntas.map((pergunta) => (
         <Pergunta key={pergunta.codigo} pergunta={pergunta} erro={erro?.campo === pergunta.codigo ? erro.mensagem : undefined} />
       ))}
