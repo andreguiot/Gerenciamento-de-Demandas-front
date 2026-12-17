@@ -53,11 +53,9 @@ function ColunaKanban({ titulo, itens }: { titulo: string; itens: ItemFilaJuridi
         })}
         {itens.length === 0 && <li className="p-3 text-sm text-on-surface-muted">Nenhuma demanda nesta etapa.</li>}
       </ul>
-      {paginacao.totalPaginas > 1 && (
-        <div className="border-t border-outline bg-white p-3">
-          <Paginacao label={`Paginação: ${titulo}`} {...paginacao} />
-        </div>
-      )}
+      <div className="border-t border-outline bg-white p-3">
+        <Paginacao sempreVisivel label={`Paginação: ${titulo}`} {...paginacao} />
+      </div>
     </section>
   );
 }
