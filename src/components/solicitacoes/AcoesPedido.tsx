@@ -8,6 +8,7 @@ import { FormField } from '../forms/FormField';
 import { Button } from '../ui/Button';
 import { Textarea } from '../ui/Controls';
 import { AnexosDemanda } from './AnexosDemanda';
+import { ConversaPedido } from './ConversaPedido';
 import { SecaoPedido } from './SecaoPedido';
 
 interface AcoesPedidoProps {
@@ -48,7 +49,7 @@ export function AcoesPedido({ pedido, onAtualizar, onRecarregar }: AcoesPedidoPr
       setTexto('');
       setAnexos([]);
       onAtualizar(atualizado);
-      setRetorno({ erro: false, mensagem: tipo === 'complemento' ? 'Complemento enviado ao Jurídico.' : 'Pedido cancelado.' });
+      setRetorno({ erro: false, mensagem: tipo === 'complemento' ? 'Resposta enviada ao Jurídico.' : 'Pedido cancelado.' });
     } catch (erro) {
       const status = isAxiosError(erro) ? erro.response?.status : undefined;
       if (status === 403 || status === 404) {
@@ -80,28 +81,23 @@ export function AcoesPedido({ pedido, onAtualizar, onRecarregar }: AcoesPedidoPr
 
   return (
     <>
-      {pedido.pendencia && podeComplementar && (
-        <SecaoPedido titulo="Pendência do Jurídico">
-          <p className="rounded-md bg-surface-subtle p-3 text-sm whitespace-pre-wrap wrap-break-word">{pedido.pendencia}</p>
-        </SecaoPedido>
-      )}
-      {podeComplementar && (
-        <SecaoPedido titulo="Enviar complemento">
-          <p className="text-sm text-on-surface-muted">Responda à pendência com uma mensagem, arquivos ou ambos.</p>
+      <ConversaPedido pedido={pedido}>
+        {podeComplementar && (
           <form onSubmit={complementar} aria-busy={ocupado}>
             <fieldset disabled={ocupado} className="grid min-w-0 gap-4">
               <FormField label="Mensagem de resposta">
                 {(props) => <Textarea {...props} value={texto} maxLength={4000} onChange={(event) => setTexto(event.target.value)} />}
               </FormField>
-              <AnexosDemanda titulo="Anexos do complemento" arquivos={anexos} obrigatorio={false} bloqueado={ocupado} onArquivos={setAnexos} />
+              <AnexosDemanda titulo="Anexos da resposta" arquivos={anexos} obrigatorio={false} bloqueado={ocupado} onArquivos={setAnexos} />
               <Button type="submit">
                 <Send size={17} aria-hidden="true" />
-                {ocupado ? 'Aguarde…' : 'Enviar complemento'}
+                {ocupado ? 'Aguarde…' : 'Enviar resposta'}
               </Button>
             </fieldset>
           </form>
-        </SecaoPedido>
-      )}
+        )}
+        <Button variant="secondary" disabled={ocupado} onClick={onRecarregar}>Atualizar conversa</Button>
+      </ConversaPedido>
       {pedido.atendimento && (
         <SecaoPedido titulo="Resposta do Jurídico">
           <p className="text-sm whitespace-pre-wrap wrap-break-word">{pedido.atendimento.respostaFinal}</p>

@@ -17,13 +17,6 @@ export function HistoricoPedido({ pedido, movimentosAdicionais = [], baixarAnexo
 }) {
   const movimentos: MovimentoPedido[] = [
     { chave: 'abertura', data: pedido.criadaEm, titulo: 'Pedido aberto' },
-    ...pedido.complementos.map((complemento) => ({
-      chave: `complemento-${complemento.id}`,
-      data: complemento.enviadoEm,
-      titulo: 'Complemento enviado',
-      texto: complemento.texto,
-      anexos: complemento.anexos,
-    })),
     ...movimentosAdicionais,
   ];
   if (pedido.canceladaEm) movimentos.push({ chave: 'cancelamento', data: pedido.canceladaEm, titulo: 'Pedido cancelado pelo solicitante' });

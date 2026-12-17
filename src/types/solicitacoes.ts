@@ -25,6 +25,7 @@ export interface SolicitacaoDetalhe extends SolicitacaoResumo {
   canceladaEm: string | null;
   anexos: AnexoSolicitacao[];
   complementos: ComplementoSolicitante[];
+  mensagensJuridico: { id: string; texto: string; enviadoEm: string }[];
   atendimento: { atendenteId: string; respostaFinal: string; concluidoEm: string } | null;
 }
 

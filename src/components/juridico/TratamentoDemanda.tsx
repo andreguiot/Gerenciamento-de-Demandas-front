@@ -1,18 +1,16 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import type { ExecutarAcaoJuridica } from '../../hooks/useTratamentoJuridico';
-import { concluirDemandaJuridica, registrarDependencia, resolverDependencia, solicitarComplemento } from '../../services/demandaJuridica';
+import { concluirDemandaJuridica, resolverDependencia } from '../../services/demandaJuridica';
 import type { DemandaJuridica } from '../../types/demandaJuridica';
 import { FormField } from '../forms/FormField';
 import { SecaoPedido } from '../solicitacoes/SecaoPedido';
 import { Button } from '../ui/Button';
-import { Input, Select, Textarea } from '../ui/Controls';
+import { Select, Textarea } from '../ui/Controls';
 import { PriorizacaoDemanda } from './PriorizacaoDemanda';
 
 const acoes = {
   priorizar: 'Priorizar',
-  complemento: 'Pedir complemento',
-  dependencia: 'Registrar dependência',
   resolver: 'Registrar retorno',
   concluir: 'Concluir demanda',
 } as const;
@@ -20,10 +18,7 @@ const acoes = {
 type Acao = keyof typeof acoes;
 type AcaoAtendimento = Exclude<Acao, 'priorizar'>;
 
-const acoesEmAnalise = ['complemento', 'dependencia', 'concluir'] as const;
 const formularios = {
-  complemento: { campo: 'Pendência para o solicitante', max: 2000, sucesso: 'Complemento solicitado.' },
-  dependencia: { campo: 'Pendência com a outra área', max: 2000, sucesso: 'Dependência registrada.' },
   resolver: { campo: 'Resposta recebida', max: 2000, sucesso: 'Retorno registrado. A demanda voltou para análise.' },
   concluir: { campo: 'Resposta final ao solicitante', max: 4000, sucesso: 'Demanda concluída.' },
 } as const;
@@ -44,9 +39,8 @@ function FormularioAtendimento({ acao, pedido, ocupado, executar, onAtualizar }:
     event.preventDefault();
     const valores = new FormData(event.currentTarget);
     const mensagem = String(valores.get('mensagem') ?? '').trim();
-    const area = String(valores.get('area') ?? '').trim();
     const dependenciaId = String(valores.get('dependencia') ?? '');
-    if (!mensagem || (acao === 'dependencia' && !area)) {
+    if (!mensagem) {
       setErro('Preencha os campos obrigatórios antes de enviar.');
       return;
     }
@@ -54,8 +48,6 @@ function FormularioAtendimento({ acao, pedido, ocupado, executar, onAtualizar }:
     void executar(async () => {
       const id = pedido.id;
       switch (acao) {
-        case 'complemento': onAtualizar(await solicitarComplemento(id, mensagem)); break;
-        case 'dependencia': onAtualizar(await registrarDependencia(id, area, mensagem)); break;
         case 'resolver': onAtualizar(await resolverDependencia(id, dependenciaId, mensagem)); break;
         case 'concluir': onAtualizar(await concluirDemandaJuridica(id, mensagem)); break;
       }
@@ -69,11 +61,6 @@ function FormularioAtendimento({ acao, pedido, ocupado, executar, onAtualizar }:
   return (
     <form onSubmit={enviar} onChange={() => erro && setErro(undefined)} aria-busy={ocupado}>
       <fieldset disabled={ocupado} className="grid min-w-0 gap-4">
-        {acao === 'dependencia' && (
-          <FormField label="Área responsável" required>
-            {(props) => <Input {...props} name="area" maxLength={200} />}
-          </FormField>
-        )}
         {acao === 'resolver' && (
           <FormField label="Dependência em aberto" required>
             {(props) => (
@@ -98,7 +85,7 @@ export function TratamentoDemanda(props: TratamentoProps) {
   const [acao, setAcao] = useState<Acao>('priorizar');
   const { pedido, ocupado, executar } = props;
   const disponiveis: Acao[] = ['priorizar'];
-  if (pedido.status === 'EM_ANALISE') disponiveis.push(...acoesEmAnalise);
+  if (pedido.status === 'EM_ANALISE') disponiveis.push('concluir');
   if (pedido.status === 'AGUARDANDO_OUTRA_AREA') disponiveis.push('resolver');
   const ativa = disponiveis.includes(acao) ? acao : 'priorizar';
 

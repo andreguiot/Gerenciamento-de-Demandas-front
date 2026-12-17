@@ -3,7 +3,6 @@ import { useState } from 'react';
 import type { DataTableState } from '../../components/DataTable';
 import { PageHeader } from '../../components/PageHeader';
 import { FiltrosFilaJuridico } from '../../components/juridico/FiltrosFilaJuridico';
-import { IndicadoresFilaJuridico } from '../../components/juridico/IndicadoresFilaJuridico';
 import { TabelaFilaJuridico } from '../../components/juridico/TabelaFilaJuridico';
 import { Button } from '../../components/ui/Button';
 import { filtrarFila } from '../../data/filaJuridico';

@@ -16,6 +16,8 @@ export function DetalhePedido({ dadosIniciais, onRecarregar }: { dadosIniciais: 
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <span className="font-mono text-sm font-semibold text-accent">Pedido #{pedido.id}</span>
         <StatusPedido solicitante status={pedido.status} />
+        {pedido.status === 'AGUARDANDO_SOLICITANTE' && <span className="text-sm">Sua resposta é necessária.</span>}
+        {pedido.status === 'AGUARDANDO_OUTRA_AREA' && <span className="text-sm">O Jurídico aguarda outra área.</span>}
       </div>
       <PageHeader title={pedido.tipoDemandaNome} />
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(17rem,1fr)]">

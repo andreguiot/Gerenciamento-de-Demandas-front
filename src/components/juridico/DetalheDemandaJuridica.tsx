@@ -6,12 +6,14 @@ import type { DemandaJuridica } from '../../types/demandaJuridica';
 import { PageHeader } from '../PageHeader';
 import { AnexosPedido } from '../solicitacoes/AnexosPedido';
 import { ChecklistRespondido, DadosPedido } from '../solicitacoes/DadosPedido';
+import { ConversaPedido } from '../solicitacoes/ConversaPedido';
 import { HistoricoPedido } from '../solicitacoes/HistoricoPedido';
 import type { MovimentoPedido } from '../solicitacoes/HistoricoPedido';
 import { SecaoPedido } from '../solicitacoes/SecaoPedido';
 import { StatusPedido } from '../solicitacoes/StatusPedido';
 import { Button } from '../ui/Button';
 import { DependenciasDemanda } from './DependenciasDemanda';
+import { SolicitarResposta } from './SolicitarResposta';
 import { TratamentoDemanda } from './TratamentoDemanda';
 
 export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJuridica; recarregar: () => void }) {
@@ -80,11 +82,14 @@ export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJu
           <HistoricoPedido pedido={pedido} movimentosAdicionais={movimentos} baixarAnexo={baixarAnexoJuridico} />
         </div>
         <aside id="tratamento" aria-label="Andamento e tratamento jurídico" className="space-y-4 lg:col-start-2 lg:row-start-1">
-          {pedido.status === 'AGUARDANDO_SOLICITANTE' && (
-            <SecaoPedido titulo="Aguardando complemento do solicitante">
-              {pedido.pendencia && <p className="text-sm whitespace-pre-wrap wrap-break-word">{pedido.pendencia}</p>}
-            </SecaoPedido>
-          )}
+          <ConversaPedido pedido={pedido} baixarAnexo={baixarAnexoJuridico}>
+            {pedido.status === 'EM_ANALISE' && (
+              <SolicitarResposta key={pedido.id} id={pedido.id} ocupado={ocupado} executar={executar} onAtualizar={setPedido} />
+            )}
+            {pedido.status === 'AGUARDANDO_SOLICITANTE' && (
+              <p className="text-sm text-on-surface-muted">Aguardando resposta do solicitante.</p>
+            )}
+          </ConversaPedido>
           {emAberto && <TratamentoDemanda pedido={pedido} ocupado={ocupado} executar={executar} onAtualizar={setPedido} />}
           {pedido.atendimento && (
             <SecaoPedido titulo="Resposta final">
