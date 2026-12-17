@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { Button } from '../../components/ui/Button';
-import { caminhoDetalhePedido } from '../../data/papeis';
+import { caminhoDemandaJuridica, caminhoDetalhePedido } from '../../data/papeis';
 import { listarConversas } from '../../services/solicitacoes';
+import { listarConversasJuridico } from '../../services/demandaJuridica';
+import { acompanharEventosPainel } from '../../lib/eventosPainel';
 
-type Conversas = Awaited<ReturnType<typeof listarConversas>>;
+type Conversas = (Awaited<ReturnType<typeof listarConversas>>[number] & { solicitanteNome?: string })[];
 
-export function ChatsPage() {
+export function ChatsPage({ juridico = false }: { juridico?: boolean }) {
   const [conversas, setConversas] = useState<Conversas>();
   const [abertas, setAbertas] = useState(true);
   const [erro, setErro] = useState(false);
@@ -15,17 +17,17 @@ export function ChatsPage() {
   useEffect(() => {
     let controller: AbortController | undefined;
     function atualizar() {
-      if (controller) return;
+      controller?.abort();
       const atual = new AbortController();
       controller = atual;
-      void listarConversas(atual.signal).then((dados) => {
+      void (juridico ? listarConversasJuridico(atual.signal) : listarConversas(atual.signal)).then((dados) => {
         if (!atual.signal.aborted) { setConversas(dados); setErro(false); }
-      }, () => { if (!atual.signal.aborted) setErro(true); }).finally(() => { controller = undefined; });
+      }, () => { if (!atual.signal.aborted) setErro(true); }).finally(() => { if (controller === atual) controller = undefined; });
     }
-    atualizar();
-    const intervalo = window.setInterval(atualizar, 5000);
-    return () => { window.clearInterval(intervalo); controller?.abort(); };
-  }, []);
+    const fluxo = new AbortController();
+    void acompanharEventosPainel(juridico, fluxo.signal, atualizar);
+    return () => { fluxo.abort(); controller?.abort(); };
+  }, [juridico]);
 
   const visiveis = conversas?.filter((item) => item.conversaAberta === abertas);
   return (
@@ -40,9 +42,10 @@ export function ChatsPage() {
       {visiveis && (visiveis.length ? (
         <ul className="divide-y divide-outline overflow-hidden rounded-xl border border-outline bg-white">
           {visiveis.map((item) => (
-            <li key={item.id}><Link to={caminhoDetalhePedido(item.id) + '#conversa'} className="block p-4 hover:bg-surface-subtle">
+            <li key={item.id}><Link to={(juridico ? caminhoDemandaJuridica(item.id) : caminhoDetalhePedido(item.id)) + '#conversa'} className="block p-4 hover:bg-surface-subtle">
               <span className="font-mono text-sm text-accent">#{item.id}</span>
               <span className="ml-3 font-semibold text-primary">{item.tipoDemandaNome}</span>
+              {juridico && item.solicitanteNome && <span className="ml-3 text-sm text-on-surface-muted">{item.solicitanteNome}</span>}
             </Link></li>
           ))}
         </ul>

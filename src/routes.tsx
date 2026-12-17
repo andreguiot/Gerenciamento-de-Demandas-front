@@ -24,6 +24,7 @@ export function AppRoutes() {
         <Route path={abrirDemanda.caminho} element={<AbrirDemandaPage />} />
       </Route>
       <Route element={<PainelProtegido papel="ATENDENTE_JURIDICO" />}>
+        <Route path="/juridico/chats" element={<ChatsPage juridico />} />
         <Route path={juridicoKanban} element={<KanbanJuridicoPage />} />
         <Route path={juridicoConcluidas} element={<FilaJuridicoPage concluidas />} />
         <Route

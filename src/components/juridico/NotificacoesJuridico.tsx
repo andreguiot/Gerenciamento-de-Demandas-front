@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { caminhoDemandaJuridica } from '../../data/papeis';
 import { api } from '../../lib/api';
+import { acompanharEventosPainel } from '../../lib/eventosPainel';
 
 interface Mensagem { id: string; solicitacaoId: string; mensagem: string | null }
 
@@ -13,16 +14,16 @@ export function NotificacoesJuridico() {
   useEffect(() => {
     let controller: AbortController | undefined;
     function atualizar() {
-      if (controller) return;
+      controller?.abort();
       const atual = new AbortController();
       controller = atual;
       void api.get<Mensagem[]>('/juridico/solicitacoes/notificacoes/mensagens', { signal: atual.signal }).then(({ data }) => {
         if (!atual.signal.aborted) { setMensagens(data); setErro(false); }
-      }, () => { if (!atual.signal.aborted) setErro(true); }).finally(() => { controller = undefined; });
+      }, () => { if (!atual.signal.aborted) setErro(true); }).finally(() => { if (controller === atual) controller = undefined; });
     }
-    atualizar();
-    const intervalo = window.setInterval(atualizar, 5000);
-    return () => { window.clearInterval(intervalo); controller?.abort(); };
+    const fluxo = new AbortController();
+    void acompanharEventosPainel(true, fluxo.signal, atualizar);
+    return () => { fluxo.abort(); controller?.abort(); };
   }, [key]);
 
   async function ler(id: string) {

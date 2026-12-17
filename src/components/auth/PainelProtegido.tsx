@@ -35,6 +35,7 @@ export function PainelProtegido({ papel }: PainelProtegidoProps) {
       ] : [
         { to: painel.caminho, label: painel.titulo, icon: <ListOrdered size={18} /> },
         { to: juridicoKanban, label: 'Kanban', icon: <Columns3 size={18} /> },
+        { to: '/juridico/chats', label: 'Chats', icon: <MessageCircle size={18} /> },
       ],
       abaixoDoMenu: papel === 'SOLICITANTE' ? <NotificacoesSolicitante key={sessao.usuario.id} /> : <NotificacoesJuridico key={sessao.usuario.id} />,
       footer: (

@@ -1,5 +1,11 @@
 import { api } from '../lib/api';
 import type { DadosPriorizacao, DemandaJuridica, PriorizacaoRegistrada } from '../types/demandaJuridica';
+import type { SolicitacaoResumo } from '../types/solicitacoes';
+
+export async function listarConversasJuridico(signal: AbortSignal) {
+  const { data } = await api.get<(SolicitacaoResumo & { conversaAberta: boolean; solicitanteNome: string })[]>('/juridico/solicitacoes/conversas', { signal });
+  return data;
+}
 
 function caminhoDemanda(id: string) {
   return `/juridico/solicitacoes/${encodeURIComponent(id)}`;

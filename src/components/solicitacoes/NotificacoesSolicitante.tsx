@@ -5,6 +5,7 @@ import { caminhoDetalhePedido } from '../../data/papeis';
 import { apresentarStatus } from '../../data/statusSolicitacao';
 import { listarNotificacoes, lerNotificacao } from '../../services/solicitacoes';
 import type { NotificacaoSolicitacao } from '../../types/solicitacoes';
+import { acompanharEventosPainel } from '../../lib/eventosPainel';
 
 export function NotificacoesSolicitante() {
   const { key } = useLocation();
@@ -27,11 +28,11 @@ export function NotificacoesSolicitante() {
       });
     }
 
-    carregar();
-    const intervalo = window.setInterval(carregar, 15_000);
+    const fluxo = new AbortController();
+    void acompanharEventosPainel(false, fluxo.signal, carregar);
     return () => {
       consulta?.abort();
-      window.clearInterval(intervalo);
+      fluxo.abort();
     };
   }, [key]);
 
