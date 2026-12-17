@@ -1,17 +1,38 @@
 export const contasDemo = [
   {
-    titulo: 'Solicitante de RH',
+    titulo: 'RH',
     email: 'rh@gmail.com',
-    descricao: 'Abra e acompanhe os pedidos do seu escopo.',
+    descricao: 'Fornecedor e parecer trabalhista.',
   },
   {
-    titulo: 'Solicitante do Financeiro',
+    titulo: 'Financeiro',
     email: 'financeiro@gmail.com',
-    descricao: 'Consulte os tipos de chamado disponíveis para o Financeiro.',
+    descricao: 'Fornecedor, cliente e ato societário.',
+  },
+  {
+    titulo: 'Comercial',
+    email: 'comercial@gmail.com',
+    descricao: 'Contrato com cliente.',
+  },
+  {
+    titulo: 'Compliance',
+    email: 'compliance@gmail.com',
+    descricao: 'Análise regulatória / LGPD.',
+  },
+  {
+    titulo: 'Operações',
+    email: 'operacoes@gmail.com',
+    descricao: 'Fornecedor e análise regulatória.',
+  },
+  {
+    titulo: 'Empresa',
+    email: 'empresa@gmail.com',
+    descricao: 'Fornecedor e ato societário.',
   },
   {
     titulo: 'Atendente jurídico',
     email: 'juridico@gmail.com',
-    descricao: 'Consulte a fila e acompanhe o atendimento dos chamados.',
+    descricao: 'Fila priorizada e atendimento de todos os escopos.',
+    destaque: true,
   },
 ];

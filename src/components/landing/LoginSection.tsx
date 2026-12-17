@@ -7,9 +7,7 @@ import { autenticar } from '../../services/auth';
 import { LoginForm } from '../auth/LoginForm';
 import { ListaContasDemo } from './ListaContasDemo';
 
-const senhaDemo: string | undefined = import.meta.env.DEV
-  ? import.meta.env.VITE_DEMO_PASSWORD
-  : undefined;
+const senhaDemo: string | undefined = import.meta.env.VITE_DEMO_PASSWORD || undefined;
 
 function mensagemFalha(erro: unknown) {
   if (isAxiosError(erro)) {
@@ -75,13 +73,13 @@ export function LoginSection() {
             A plataforma usa controle de acesso por papéis (RBAC). O papel define o que a conta pode fazer e o escopo define quais chamados ela pode acessar. Os escopos previstos são RH, Financeiro, Compliance, Comercial, Operações, Jurídico e Empresa.
           </p>
           <p className="mt-2 max-w-prose text-on-surface-muted">
-            Nesta demonstração, foram usadas três contas, vinculadas a RH, Financeiro e Jurídico.
+            Nesta demonstração, estão disponíveis contas para todos os escopos, cada uma com acesso apenas aos tipos de chamado autorizados.
           </p>
           <p className="mb-3 mt-5 text-sm font-semibold text-primary">Contas de demonstração</p>
           <ListaContasDemo emailSelecionado={emailDemo} disabled={enviando} selecionar={selecionarConta} />
           {senhaDemo && (
             <p className="mt-3 rounded-lg border border-outline bg-surface-subtle px-4 py-3 text-sm text-on-surface-muted">
-              Exclusiva para testes. As três contas usam a senha{' '}
+              Exclusiva para testes. Todas as contas usam a senha{' '}
               <code className="break-all font-semibold text-primary">{senhaDemo}</code>.
               Selecione uma conta para preencher o e-mail e a senha.
             </p>
