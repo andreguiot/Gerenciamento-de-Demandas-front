@@ -1,4 +1,4 @@
-export const contasDemo = [
+export const contasSolicitantesDemo = [
   {
     titulo: 'RH',
     email: 'rh@gmail.com',
@@ -29,10 +29,10 @@ export const contasDemo = [
     email: 'empresa@gmail.com',
     descricao: 'Fornecedor e ato societário.',
   },
-  {
-    titulo: 'Atendente jurídico',
-    email: 'juridico@gmail.com',
-    descricao: 'Fila priorizada e atendimento de todos os escopos.',
-    destaque: true,
-  },
 ];
+
+export const contaAtendimentoDemo = {
+  titulo: 'Atendente jurídico',
+  email: 'juridico@gmail.com',
+  descricao: 'Fila priorizada e atendimento de todos os escopos.',
+};
