@@ -24,6 +24,7 @@ interface DataTableProps<Row> {
   emptyMessage?: string;
   toolbar?: ReactNode;
   footer?: ReactNode;
+  pageSize?: number;
 }
 
 export function DataTable<Row>({
@@ -34,9 +35,10 @@ export function DataTable<Row>({
   emptyMessage = 'Nenhum resultado encontrado.',
   toolbar,
   footer,
+  pageSize = 10,
 }: DataTableProps<Row>) {
   const captionId = useId();
-  const paginacao = usePaginacao(state.status === 'ready' ? state.rows : [], 10);
+  const paginacao = usePaginacao(state.status === 'ready' ? state.rows : [], pageSize);
   const rows = paginacao.itens;
   const message = state.status === 'loading' ? 'Carregando…'
     : state.status === 'error' ? state.message : emptyMessage;
@@ -82,10 +84,18 @@ export function DataTable<Row>({
           </tbody>
         </table>
       </div>
-      {state.status === 'ready' && (footer || paginacao.totalPaginas > 1) && (
-        <div className="space-y-3 border-t border-outline p-4">
+      {state.status === 'ready' && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-outline px-4 py-2">
           {footer}
-          <Paginacao label={`Paginação: ${caption}`} {...paginacao} />
+          <Paginacao
+            label={`Paginação: ${caption}`}
+            pagina={paginacao.pagina}
+            totalPaginas={paginacao.totalPaginas}
+            totalItens={state.rows.length}
+            tamanhoPagina={pageSize}
+            setPagina={paginacao.setPagina}
+            className={footer ? '' : 'w-full'}
+          />
         </div>
       )}
     </div>
