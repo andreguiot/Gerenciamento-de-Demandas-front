@@ -8,6 +8,7 @@ import type { FiltroStatusPedido } from '../../components/solicitacoes/FiltrosMe
 import { TabelaMeusPedidos } from '../../components/solicitacoes/TabelaMeusPedidos';
 import { Button, LinkButton } from '../../components/ui/Button';
 import { abrirDemanda, paineis } from '../../data/papeis';
+import { aguardaResposta } from '../../data/statusSolicitacao';
 import { useConsulta } from '../../hooks/useConsulta';
 import { textoDeBusca } from '../../lib/busca';
 import { listarMeusPedidos } from '../../services/solicitacoes';
@@ -24,7 +25,7 @@ export function MeusPedidosPage() {
     .map(([id, nome]) => ({ id, nome }))
     .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
   const filtrados = pedidos.filter(({ id, tipoDemandaId, tipoDemandaNome, status }) => (
-    (!filtro || status === filtro)
+    (!filtro || (filtro === 'AGUARDANDO_SOLICITANTE' ? aguardaResposta(status) : status === filtro))
     && (!tipoSelecionado || tipoDemandaId === tipoSelecionado)
     && (id.includes(termo) || textoDeBusca(tipoDemandaNome).includes(termo))
   ));

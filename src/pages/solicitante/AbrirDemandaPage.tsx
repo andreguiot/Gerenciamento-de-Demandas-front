@@ -44,7 +44,7 @@ export function AbrirDemandaPage() {
               Demanda enviada ao Jurídico
             </h2>
             <p className="text-sm text-on-surface-muted">Pedido #{pedido.id} · {pedido.tipoDemandaNome}</p>
-            <div><StatusPedido status={pedido.status} /></div>
+            <div><StatusPedido solicitante status={pedido.status} /></div>
             <LinkButton to={caminhoPedidos}>Acompanhar em Meus pedidos</LinkButton>
           </div>
         </section>

@@ -1,4 +1,4 @@
-import { opcoesStatus, statusSolicitacao } from '../../data/statusSolicitacao';
+import { apresentarStatus, opcoesStatus } from '../../data/statusSolicitacao';
 import type { StatusSolicitacao } from '../../types/solicitacoes';
 import { FilterBar } from '../FilterBar';
 import { Badge } from '../ui/Badge';
@@ -41,7 +41,7 @@ export function FiltrosMeusPedidos({
         >
           <option value="">Todos os status</option>
           {opcoesStatus.map((status) => (
-            <option key={status} value={status}>{statusSolicitacao[status].rotulo}</option>
+            <option key={status} value={status}>{apresentarStatus(status, true).rotulo}</option>
           ))}
         </Select>
       </div>

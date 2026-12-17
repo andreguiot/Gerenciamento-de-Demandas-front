@@ -22,7 +22,7 @@ export function TabelaMeusPedidos({ state, total, emptyMessage }: TabelaMeusPedi
       id: 'tipo', header: 'Tipo de demanda',
       cell: ({ tipoDemandaNome }) => <span className="font-semibold">{tipoDemandaNome}</span>,
     },
-    { id: 'status', header: 'Status', cell: ({ status }) => <StatusPedido status={status} /> },
+    { id: 'status', header: 'Status', cell: ({ status }) => <StatusPedido solicitante status={status} /> },
     {
       id: 'abertura', header: 'Abertura', nowrap: true,
       cell: ({ criadaEm }) => <time dateTime={criadaEm}>{formatarData(criadaEm)}</time>,
