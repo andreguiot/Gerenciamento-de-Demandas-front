@@ -18,7 +18,7 @@ export interface SidebarProps {
 export function Sidebar({ brand, links, abaixoDoMenu, footer }: SidebarProps) {
   return (
     <aside className="flex flex-col justify-between bg-primary text-white lg:w-60 lg:shrink-0">
-      <div className="space-y-6 p-4 lg:p-6">
+      <div className="space-y-6 p-4 lg:min-h-0 lg:overflow-y-auto lg:p-6">
         <div className="font-heading text-xl">{brand}</div>
         <nav aria-label="Menu principal">
           <ul className="flex flex-wrap gap-1 lg:flex-col">
@@ -42,7 +42,7 @@ export function Sidebar({ brand, links, abaixoDoMenu, footer }: SidebarProps) {
         </nav>
         {abaixoDoMenu}
       </div>
-      {footer && <div className="border-t border-primary-container p-4 lg:p-6">{footer}</div>}
+      {footer && <div className="shrink-0 border-t border-primary-container p-4 lg:p-6">{footer}</div>}
     </aside>
   );
 }

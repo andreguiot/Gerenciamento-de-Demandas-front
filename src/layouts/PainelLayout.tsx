@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from '../components/Sidebar';
 import type { SidebarProps } from '../components/Sidebar';
 
@@ -7,8 +7,10 @@ interface PainelLayoutProps {
 }
 
 export function PainelLayout({ sidebar }: PainelLayoutProps) {
+  const { pathname } = useLocation();
+
   return (
-    <div className="flex min-h-screen flex-col lg:flex-row">
+    <div className="flex min-h-dvh flex-col lg:h-dvh lg:flex-row lg:overflow-hidden">
       <a
         href="#conteudo-principal"
         className="sr-only rounded-md bg-white px-4 py-2 text-primary focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10"
@@ -16,7 +18,7 @@ export function PainelLayout({ sidebar }: PainelLayoutProps) {
         Ir para o conteúdo
       </a>
       <Sidebar {...sidebar} />
-      <main id="conteudo-principal" tabIndex={-1} className="min-w-0 flex-1 px-4 py-6 md:p-8">
+      <main key={pathname} id="conteudo-principal" tabIndex={-1} className="min-w-0 flex-1 px-4 py-6 md:p-8 lg:overflow-y-auto">
         <div className="mx-auto max-w-screen-2xl">
           <Outlet />
         </div>
