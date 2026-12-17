@@ -21,7 +21,7 @@ function Pergunta({ pergunta, erro }: { pergunta: PerguntaChecklist; erro?: stri
       {instrucao && <p id={`${id}-ajuda`} className="mt-1 text-sm text-on-surface-muted">{instrucao}</p>}
       <div className="mt-2 flex flex-wrap gap-2">
         {[{ valor: 'sim', rotulo: 'Sim' }, { valor: 'nao', rotulo: 'Não' }].map(({ valor, rotulo }) => (
-          <label key={valor} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-outline bg-white px-3 text-sm has-checked:border-primary has-checked:bg-surface-subtle">
+          <label key={valor} className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-outline bg-white px-3 text-sm has-checked:border-black">
             <input type="radio" name={codigo} value={valor} required={requerida} className="accent-primary" />
             {rotulo}
           </label>
