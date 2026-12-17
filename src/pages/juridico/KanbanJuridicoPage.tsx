@@ -20,9 +20,9 @@ function ColunaKanban({ titulo, itens }: { titulo: string; itens: ItemFilaJuridi
   const fim = Math.min(paginacao.pagina * tamanhoPagina, itens.length);
   return (
     <section aria-label={titulo} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-outline bg-surface-subtle">
-      <header className="flex items-center justify-between gap-2 border-b border-outline bg-white p-4">
-        <h2 className="font-heading text-lg text-primary">{titulo}</h2>
-        <Badge>{itens.length}</Badge>
+      <header className="flex items-center justify-between gap-2 border-b border-[#70503d] bg-[#70503d] p-4">
+        <h2 className="font-heading text-lg text-stone-100">{titulo}</h2>
+        <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold text-stone-100">{itens.length}</span>
       </header>
       <ul className="flex-1 space-y-3 p-3">
         {paginacao.itens.map((item) => {
