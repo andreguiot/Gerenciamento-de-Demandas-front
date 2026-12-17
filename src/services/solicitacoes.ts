@@ -1,3 +1,4 @@
+import type { NotificacaoSolicitacao } from '../types/solicitacoes';
 import { api } from '../lib/api';
 import type { NovaSolicitacao, SolicitacaoDetalhe, SolicitacaoResumo } from '../types/solicitacoes';
 
@@ -47,4 +48,13 @@ export async function abrirSolicitacao(pedido: NovaSolicitacao) {
 
   const { data } = await api.post<SolicitacaoDetalhe>('/solicitacoes', corpo, { timeout: 60_000 });
   return data;
+}
+
+export async function listarNotificacoes(signal: AbortSignal) {
+  const { data } = await api.get<NotificacaoSolicitacao[]>('/solicitacoes/notificacoes', { signal });
+  return data;
+}
+
+export async function lerNotificacao(id: string) {
+  await api.patch(`/solicitacoes/notificacoes/${encodeURIComponent(id)}`);
 }

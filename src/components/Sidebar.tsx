@@ -11,10 +11,11 @@ interface SidebarLink {
 export interface SidebarProps {
   brand: ReactNode;
   links: readonly SidebarLink[];
+  abaixoDoMenu?: ReactNode;
   footer?: ReactNode;
 }
 
-export function Sidebar({ brand, links, footer }: SidebarProps) {
+export function Sidebar({ brand, links, abaixoDoMenu, footer }: SidebarProps) {
   return (
     <aside className="flex flex-col justify-between bg-primary text-white lg:w-60 lg:shrink-0">
       <div className="space-y-6 p-4 lg:p-6">
@@ -39,6 +40,7 @@ export function Sidebar({ brand, links, footer }: SidebarProps) {
             ))}
           </ul>
         </nav>
+        {abaixoDoMenu}
       </div>
       {footer && <div className="border-t border-primary-container p-4 lg:p-6">{footer}</div>}
     </aside>

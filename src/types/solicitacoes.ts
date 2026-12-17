@@ -51,3 +51,11 @@ export interface NovaSolicitacao {
   dataLimite?: string;
   anexos: readonly File[];
 }
+
+export interface NotificacaoSolicitacao {
+  id: string;
+  solicitacaoId: string;
+  status: StatusSolicitacao;
+  mensagem: string | null;
+  ocorridoEm: string;
+}

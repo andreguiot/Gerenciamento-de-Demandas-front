@@ -5,6 +5,7 @@ import { useSessao } from '../../hooks/useSessao';
 import { PainelLayout } from '../../layouts/PainelLayout';
 import { encerrarSessao } from '../../lib/sessao';
 import type { Papel } from '../../types/auth';
+import { NotificacoesSolicitante } from '../solicitacoes/NotificacoesSolicitante';
 import { Marca } from '../ui/Marca';
 
 interface PainelProtegidoProps {
@@ -33,6 +34,7 @@ export function PainelProtegido({ papel }: PainelProtegidoProps) {
         { to: painel.caminho, label: painel.titulo, icon: <ListOrdered size={18} /> },
         { to: juridicoKanban, label: 'Kanban', icon: <Columns3 size={18} /> },
       ],
+      abaixoDoMenu: papel === 'SOLICITANTE' && <NotificacoesSolicitante key={sessao.usuario.id} />,
       footer: (
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
