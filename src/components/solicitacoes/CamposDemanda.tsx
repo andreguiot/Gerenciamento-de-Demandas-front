@@ -49,7 +49,7 @@ export function CamposDemanda({ formulario, erro }: CamposDemandaProps) {
         );
       })}
       <FormField
-        label="Data desejada"
+        label={formulario.dataLimiteObrigatoria ? 'Data desejada' : 'Data desejada (opcional)'}
         required={formulario.dataLimiteObrigatoria}
         description="Informe quando gostaria de receber a resposta. A fila segue o prazo de atendimento do tipo de chamado."
       >

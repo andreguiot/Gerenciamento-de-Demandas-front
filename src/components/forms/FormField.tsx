@@ -23,18 +23,18 @@ export function FormField({ label, description, error, required, children }: For
   const describedBy = [description && descriptionId, error && errorId].filter(Boolean).join(' ');
 
   return (
-    <div className="grid gap-1.5">
+    <div className="grid content-start gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold">
         {label}
         {required && <span aria-hidden="true" className="ml-1 text-danger">*</span>}
       </label>
-      {description && <p id={descriptionId} className="text-sm text-on-surface-muted">{description}</p>}
       {children({
         id,
         required,
         'aria-describedby': describedBy || undefined,
         'aria-invalid': error ? true : undefined,
       })}
+      {description && <p id={descriptionId} className="text-sm text-on-surface-muted">{description}</p>}
       {error && <p id={errorId} role="alert" className="text-sm text-danger">{error}</p>}
     </div>
   );
