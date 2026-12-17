@@ -19,6 +19,7 @@ export interface FormularioTipoDemanda {
 }
 
 export interface TipoDemanda {
+  prazoDiasUteis: number;
   id: string;
   nome: string;
   checklist: PerguntaChecklist[];
