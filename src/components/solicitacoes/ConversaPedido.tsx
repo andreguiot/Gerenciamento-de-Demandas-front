@@ -1,6 +1,5 @@
-import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useFocoFragmento } from '../../hooks/useFocoFragmento';
 import { formatarDataHora } from '../../lib/datas';
 import type { baixarAnexoPedido } from '../../services/solicitacoes';
 import type { SolicitacaoDetalhe } from '../../types/solicitacoes';
@@ -12,14 +11,7 @@ export function ConversaPedido({ pedido, baixarAnexo, children }: {
   baixarAnexo?: typeof baixarAnexoPedido;
   children?: ReactNode;
 }) {
-  const { hash, key } = useLocation();
-  const conversa = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (hash === '#conversa') {
-      conversa.current?.focus({ preventScroll: true });
-      conversa.current?.scrollIntoView({ block: 'start' });
-    }
-  }, [hash, key]);
+  const conversa = useFocoFragmento<HTMLDivElement>('conversa');
 
   const mensagens = [
     ...(pedido.mensagensJuridico ?? []).map((item) => ({

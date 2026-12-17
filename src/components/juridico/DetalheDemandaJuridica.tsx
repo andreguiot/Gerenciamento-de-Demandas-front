@@ -1,5 +1,6 @@
 import { Play, RefreshCw } from 'lucide-react';
 import { statusFila } from '../../data/filaJuridico';
+import { useFocoFragmento } from '../../hooks/useFocoFragmento';
 import { useTratamentoJuridico } from '../../hooks/useTratamentoJuridico';
 import { baixarAnexoJuridico, iniciarAnaliseJuridica } from '../../services/demandaJuridica';
 import type { DemandaJuridica } from '../../types/demandaJuridica';
@@ -18,6 +19,7 @@ import { TratamentoDemanda } from './TratamentoDemanda';
 
 export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJuridica; recarregar: () => void }) {
   const { pedido, setPedido, ocupado, retorno, executar } = useTratamentoJuridico(dados, recarregar);
+  const tratamento = useFocoFragmento<HTMLDivElement>('tratamento');
   const emAberto = statusFila.some((status) => status === pedido.status);
   const movimentos: MovimentoPedido[] = pedido.dependencias.flatMap((dependencia) => {
     const eventos: MovimentoPedido[] = [{
@@ -81,7 +83,7 @@ export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJu
           <DependenciasDemanda dependencias={pedido.dependencias} />
           <HistoricoPedido pedido={pedido} movimentosAdicionais={movimentos} baixarAnexo={baixarAnexoJuridico} />
         </div>
-        <aside id="tratamento" aria-label="Andamento e tratamento jurídico" className="space-y-4 lg:col-start-2 lg:row-start-1">
+        <aside aria-label="Andamento e tratamento jurídico" className="space-y-4 lg:col-start-2 lg:row-start-1">
           <ConversaPedido pedido={pedido} baixarAnexo={baixarAnexoJuridico}>
             {pedido.status === 'EM_ANALISE' && (
               <SolicitarResposta key={pedido.id} id={pedido.id} ocupado={ocupado} executar={executar} onAtualizar={setPedido} />
@@ -90,7 +92,11 @@ export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJu
               <p className="text-sm text-on-surface-muted">Aguardando resposta do solicitante.</p>
             )}
           </ConversaPedido>
-          {emAberto && <TratamentoDemanda pedido={pedido} ocupado={ocupado} executar={executar} onAtualizar={setPedido} />}
+          {emAberto && (
+            <div id="tratamento" ref={tratamento} tabIndex={-1} className="scroll-mt-4">
+              <TratamentoDemanda pedido={pedido} ocupado={ocupado} executar={executar} onAtualizar={setPedido} />
+            </div>
+          )}
           {pedido.atendimento && (
             <SecaoPedido titulo="Resposta final">
               <p className="text-sm whitespace-pre-wrap wrap-break-word">{pedido.atendimento.respostaFinal}</p>

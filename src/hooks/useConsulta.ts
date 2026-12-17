@@ -5,11 +5,12 @@ type Resultado<T> =
   | { status: 'ready'; data: T }
   | { status: 'error'; error: unknown };
 
-export function useConsulta<T>(carregar: (signal: AbortSignal) => Promise<T>) {
+export function useConsulta<T>(carregar: (signal: AbortSignal) => Promise<T>, chave?: string) {
   const [versao, setVersao] = useState(0);
   const [consulta, setConsulta] = useState<{
     carregar: typeof carregar;
     versao: number;
+    chave?: string;
     resultado: Resultado<T>;
   }>();
 
@@ -19,20 +20,20 @@ export function useConsulta<T>(carregar: (signal: AbortSignal) => Promise<T>) {
     carregar(controller.signal).then(
       (data) => {
         if (!controller.signal.aborted) {
-          setConsulta({ carregar, versao, resultado: { status: 'ready', data } });
+          setConsulta({ carregar, versao, chave, resultado: { status: 'ready', data } });
         }
       },
       (error: unknown) => {
         if (!controller.signal.aborted) {
-          setConsulta({ carregar, versao, resultado: { status: 'error', error } });
+          setConsulta({ carregar, versao, chave, resultado: { status: 'error', error } });
         }
       },
     );
 
     return () => controller.abort();
-  }, [carregar, versao]);
+  }, [carregar, versao, chave]);
 
-  const resultado: Resultado<T> = consulta?.versao === versao && consulta.carregar === carregar
+  const resultado: Resultado<T> = consulta?.versao === versao && consulta.carregar === carregar && consulta.chave === chave
     ? consulta.resultado
     : { status: 'loading' };
 

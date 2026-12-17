@@ -1,7 +1,7 @@
 import { isAxiosError } from 'axios';
 import { ArrowLeft } from 'lucide-react';
 import { useCallback } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { DetalhePedido } from '../../components/solicitacoes/DetalhePedido';
 import { Button } from '../../components/ui/Button';
@@ -11,8 +11,9 @@ import { consultarMeuPedido } from '../../services/solicitacoes';
 
 export function DetalhePedidoPage() {
   const { id = '' } = useParams();
+  const { key } = useLocation();
   const carregar = useCallback((signal: AbortSignal) => consultarMeuPedido(id, signal), [id]);
-  const { resultado, recarregar } = useConsulta(carregar);
+  const { resultado, recarregar } = useConsulta(carregar, key);
   const statusErro = resultado.status === 'error' && isAxiosError(resultado.error) ? resultado.error.response?.status : undefined;
   const indisponivel = statusErro === 400 || statusErro === 403 || statusErro === 404;
 
