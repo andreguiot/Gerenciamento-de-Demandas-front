@@ -1,8 +1,9 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PageHeader } from '../../components/PageHeader';
 import { Badge } from '../../components/ui/Badge';
 import { Button, LinkButton } from '../../components/ui/Button';
-import { Paginacao } from '../../components/ui/Paginacao';
+
 import { prazoFila, prioridadeFila } from '../../data/filaJuridico';
 import { caminhoDemandaJuridica, juridicoConcluidas } from '../../data/papeis';
 import { aguardaResposta } from '../../data/statusSolicitacao';
@@ -13,7 +14,10 @@ import { listarFilaJuridico } from '../../services/filaJuridico';
 import type { ItemFilaJuridico } from '../../types/filaJuridico';
 
 function ColunaKanban({ titulo, itens }: { titulo: string; itens: ItemFilaJuridico[] }) {
-  const paginacao = usePaginacao(itens, 4);
+  const tamanhoPagina = 4;
+  const paginacao = usePaginacao(itens, tamanhoPagina);
+  const inicio = itens.length === 0 ? 0 : (paginacao.pagina - 1) * tamanhoPagina + 1;
+  const fim = Math.min(paginacao.pagina * tamanhoPagina, itens.length);
   return (
     <section aria-label={titulo} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-outline bg-surface-subtle">
       <header className="flex items-center justify-between gap-2 border-b border-outline bg-white p-4">
@@ -53,9 +57,22 @@ function ColunaKanban({ titulo, itens }: { titulo: string; itens: ItemFilaJuridi
         })}
         {itens.length === 0 && <li className="p-3 text-sm text-on-surface-muted">Nenhuma demanda nesta etapa.</li>}
       </ul>
-      <div className="border-t border-outline bg-white p-3">
-        <Paginacao sempreVisivel label={`Paginação: ${titulo}`} {...paginacao} />
-      </div>
+      <nav aria-label={`Paginação: ${titulo}`} className="flex items-center justify-between border-t border-outline px-3 py-2 text-xs text-on-surface-muted">
+        <span aria-live="polite">{inicio}–{fim} de {itens.length}</span>
+        <div className="flex items-center gap-1 font-semibold text-primary">
+          <button type="button" aria-label="Página anterior" disabled={paginacao.pagina === 1}
+            onClick={() => paginacao.setPagina(paginacao.pagina - 1)}
+            className="grid size-9 place-items-center rounded hover:bg-white disabled:cursor-default disabled:opacity-30">
+            <ChevronLeft size={16} aria-hidden="true" />
+          </button>
+          <span aria-live="polite">{paginacao.pagina} / {paginacao.totalPaginas}</span>
+          <button type="button" aria-label="Próxima página" disabled={paginacao.pagina === paginacao.totalPaginas}
+            onClick={() => paginacao.setPagina(paginacao.pagina + 1)}
+            className="grid size-9 place-items-center rounded hover:bg-white disabled:cursor-default disabled:opacity-30">
+            <ChevronRight size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </nav>
     </section>
   );
 }
