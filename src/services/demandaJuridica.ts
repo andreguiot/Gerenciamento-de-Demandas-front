@@ -37,6 +37,11 @@ export async function encerrarConversa(id: string) {
   return data;
 }
 
+export async function enviarMensagemJuridica(id: string, pendencia: string) {
+  const { data } = await api.post<DemandaJuridica>(`${caminhoDemanda(id)}/conversa/mensagens`, { pendencia });
+  return data;
+}
+
 export async function registrarDependencia(id: string, area: string, pendencia: string) {
   const { data } = await api.post<DemandaJuridica>(`${caminhoDemanda(id)}/dependencias`, { area, pendencia });
   return data;

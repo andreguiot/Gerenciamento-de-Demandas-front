@@ -85,8 +85,8 @@ export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJu
         </div>
         <aside aria-label="Andamento e tratamento jurídico" className="space-y-4 lg:col-start-2 lg:row-start-1">
           <ConversaPedido pedido={pedido} baixarAnexo={baixarAnexoJuridico}>
-            {pedido.status === 'EM_ANALISE' && (
-              <SolicitarResposta key={pedido.id} id={pedido.id} ocupado={ocupado} executar={executar} onAtualizar={setPedido} />
+            {(pedido.conversaAberta || pedido.status === 'EM_ANALISE') && (
+              <SolicitarResposta key={pedido.id} id={pedido.id} conversaAberta={pedido.conversaAberta} ocupado={ocupado} executar={executar} onAtualizar={setPedido} />
             )}
             {pedido.status === 'AGUARDANDO_SOLICITANTE' && (
               <p className="text-sm text-on-surface-muted">Aguardando resposta do solicitante.</p>
