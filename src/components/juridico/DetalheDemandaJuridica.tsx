@@ -2,7 +2,8 @@ import { Play, RefreshCw } from 'lucide-react';
 import { statusFila } from '../../data/filaJuridico';
 import { useFocoFragmento } from '../../hooks/useFocoFragmento';
 import { useTratamentoJuridico } from '../../hooks/useTratamentoJuridico';
-import { baixarAnexoJuridico, encerrarConversa, iniciarAnaliseJuridica } from '../../services/demandaJuridica';
+import { useAtualizacaoConversa } from '../../hooks/useAtualizacaoConversa';
+import { baixarAnexoJuridico, consultarDemandaJuridica, encerrarConversa, iniciarAnaliseJuridica } from '../../services/demandaJuridica';
 import type { DemandaJuridica } from '../../types/demandaJuridica';
 import { PageHeader } from '../PageHeader';
 import { AnexosPedido } from '../solicitacoes/AnexosPedido';
@@ -19,6 +20,7 @@ import { TratamentoDemanda } from './TratamentoDemanda';
 
 export function DetalheDemandaJuridica({ dados, recarregar }: { dados: DemandaJuridica; recarregar: () => void }) {
   const { pedido, setPedido, ocupado, retorno, executar } = useTratamentoJuridico(dados, recarregar);
+  useAtualizacaoConversa(pedido, consultarDemandaJuridica, setPedido);
   const tratamento = useFocoFragmento<HTMLDivElement>('tratamento');
   const emAberto = statusFila.some((status) => status === pedido.status);
   const movimentos: MovimentoPedido[] = pedido.dependencias.flatMap((dependencia) => {

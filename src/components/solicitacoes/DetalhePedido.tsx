@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useAtualizacaoConversa } from '../../hooks/useAtualizacaoConversa';
+import { consultarMeuPedido } from '../../services/solicitacoes';
 import type { SolicitacaoDetalhe } from '../../types/solicitacoes';
 import { PageHeader } from '../PageHeader';
 import { AcoesPedido } from './AcoesPedido';
@@ -10,6 +12,7 @@ import { StatusPedido } from './StatusPedido';
 
 export function DetalhePedido({ dadosIniciais, onRecarregar }: { dadosIniciais: SolicitacaoDetalhe; onRecarregar: () => void }) {
   const [pedido, setPedido] = useState(dadosIniciais);
+  useAtualizacaoConversa(pedido, consultarMeuPedido, setPedido);
 
   return (
     <>
